@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Black History Hub: a search platform for African Canadian history records, built for the Black Cultural Centre for Nova Scotia at HubHacks 2026.">
+    <title>Black History Hub | Owen Fugger</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <div class="page">
+        <header class="site-header">
+            <a class="site-name" href="../index.html">Owen Fugger</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="../resume.html">Resume</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="page-title">
+                <h1>Black History Hub</h1>
+                <p>One place to search African Canadian history records held across Canadian archives, museums and libraries.</p>
+                <ul class="project-meta">
+                    <li><strong>Event</strong> HubHacks 2026</li>
+                    <li><strong>Role</strong> Team Fivefold</li>
+                    <li><strong>When</strong> November 2026</li>
+                    <li><strong>Stack</strong> Python, FastAPI, SQLite, HTML, CSS, JavaScript</li>
+                    <li><a href="https://github.com/JUMBOwen06/hubhacks-2026" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+                </ul>
+            </div>
+
+            <section class="section" id="overview">
+                <h2 class="section-label">Overview</h2>
+                <div class="section-body">
+                    <p>A proof of concept built for the Black Cultural Centre for Nova Scotia at HubHacks 2026. It lets people search descriptions of records from 22 institutions in one place, then sends them to the institution that holds the original. It doesn't host, copy or replace any collection.</p>
+                    <p>The working prototype covers 43 manually verified records, with search, filters, record pages, an institutions page and an anonymous impact page.</p>
+                </div>
+            </section>
+
+            <section class="section" id="problem">
+                <h2 class="section-label">Problem</h2>
+                <div class="section-body">
+                    <p>Records of Black history in Canada are spread across museums, archives, libraries, universities, governments and community organizations, each with its own catalogue. Finding everything about one person, place or community means searching dozens of sites.</p>
+                </div>
+            </section>
+
+            <section class="section" id="how">
+                <h2 class="section-label">How it works</h2>
+                <div class="section-body">
+                    <ul class="plain-list">
+                        <li><strong>Backend:</strong> FastAPI and SQLite, using FTS5 full-text search when it's available. The database is rebuilt from a JSON dataset every time the server starts, so the JSON is the single source of truth.</li>
+                        <li><strong>Search:</strong> ignores capitals and accents, understands related and historical terms, suggests spellings when nothing matches, and explains why each result matched.</li>
+                        <li><strong>Frontend:</strong> plain HTML, CSS and JavaScript with no build step. If the API can't be reached, it falls back to a basic in-browser search of the bundled data.</li>
+                        <li><strong>Shareable searches:</strong> every query and filter lives in the URL.</li>
+                        <li><strong>Tests:</strong> pytest.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="principles">
+                <h2 class="section-label">Accuracy &amp; privacy</h2>
+                <div class="section-body">
+                    <ul class="plain-list">
+                        <li>Every record separates the institution that <em>described</em> it from the one that <em>holds</em> the original, because they're often different.</li>
+                        <li>Every record shows its provenance: verification status, when it was last checked, and who added it. Fields that can't be verified are left empty rather than guessed.</li>
+                        <li>The impact page counts visits and searches without storing IP addresses, cookies or locations.</li>
+                        <li>Accessible: skip link, keyboard-friendly menu, descriptive alt text, and a carousel that respects reduced-motion settings.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="my-part">
+                <h2 class="section-label">My part</h2>
+                <div class="section-body">
+                    <p class="todo">TODO: what did you personally build or lead? (For example: the search ranking, the database schema, the frontend pages, the dataset.) Recruiters read this section first on team projects.</p>
+                </div>
+            </section>
+
+            <section class="section" id="learned">
+                <h2 class="section-label">What I learned</h2>
+                <div class="section-body">
+                    <p class="todo">TODO: 2–4 concrete takeaways, for example building for a real organization, working to a hackathon deadline, or handling sensitive historical data responsibly.</p>
+                </div>
+            </section>
+
+            <nav class="write-up-nav" aria-label="Project navigation">
+                <a href="../projects.html">&larr; All projects</a>
+                <a href="ball-physics-sim.html">Next: Ball Physics Sim &rarr;</a>
+            </nav>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+</html>

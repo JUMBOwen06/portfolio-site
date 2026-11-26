@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<!--
+    TEMPLATE for project write-ups. To add a project:
+    copy this file (or any write-up), rename it, and fill in these sections:
+      header:          title, one-line summary, meta (role, dates, stack, links)
+      Overview         what it is and who it's for (2-3 sentences)
+      Screenshot       1-2 images with alt text + caption (optional)
+      Problem          why it exists (1 short paragraph)
+      How it works     architecture + key decisions, with the WHY and trade-off
+      Challenges       hardest bug or decision, and how you solved it
+      What I learned   2-4 concrete bullets
+      bottom nav:      "All projects" + next project
+    Paths: this file is inside projects/, so links to the site root need ../
+-->
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Ball Physics Sim: a 2D physics simulation in Python and pygame with impulse-based collisions and a spatial grid, by Owen Fugger.">
+    <title>Ball Physics Sim | Owen Fugger</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <div class="page">
+        <header class="site-header">
+            <a class="site-name" href="../index.html">Owen Fugger</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="../resume.html">Resume</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="page-title">
+                <h1>Ball Physics Sim</h1>
+                <p>A 2D physics simulation where you throw balls with the mouse and watch them collide with realistic momentum.</p>
+                <ul class="project-meta">
+                    <li><strong>Role</strong> Solo</li>
+                    <li><strong>When</strong> November 2026</li>
+                    <li><strong>Stack</strong> Python, pygame-ce</li>
+                    <li><a href="https://github.com/JUMBOwen06/ball-physics-sim" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+                </ul>
+            </div>
+
+            <section class="section" id="demo">
+                <h2 class="section-label">Demo</h2>
+                <div class="section-body">
+                    <figure>
+                        <img src="../images/ball-physics-sim-demo.gif" width="1596" height="882" loading="lazy" alt="Dozens of coloured balls bouncing and colliding in a window, shifting from blue to red as they speed up">
+                        <figcaption>Balls shift from blue to red as they speed up, which makes energy transfer easy to see.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="section" id="overview">
+                <h2 class="section-label">Overview</h2>
+                <div class="section-body">
+                    <p>Click and drag to throw a ball like a slingshot. Balls bounce off each other using impulse physics, and their mass comes from their size, so bigger balls hit harder and get pushed around less. Pressing S spawns 100 balls to stress test the engine, and G switches collision detection between brute force and a spatial grid while it runs.</p>
+                </div>
+            </section>
+
+            <section class="section" id="how">
+                <h2 class="section-label">How it works</h2>
+                <div class="section-body">
+                    <p><strong>Collisions.</strong> When two balls overlap, the sim finds the collision normal between their centres and pushes them apart (the heavier ball moves less). If they're moving towards each other, it applies an equal and opposite impulse scaled by their masses and a bounciness factor. This conserves momentum and works at any angle.</p>
+                    <p><strong>Spatial grid.</strong> Checking every pair of balls is O(n²): 300 balls means 44,850 checks every frame. The grid splits the screen into cells at least as wide as the largest ball, and each ball is only checked against its own cell and the 8 around it. No collisions are missed, and a live HUD shows the number of pair checks each frame.</p>
+                </div>
+            </section>
+
+            <section class="section" id="results">
+                <h2 class="section-label">Benchmarks</h2>
+                <div class="section-body">
+                    <dl class="facts">
+                        <dt>100 balls</dt>
+                        <dd>Brute force 60 FPS · grid 60 FPS</dd>
+                        <dt>300 balls</dt>
+                        <dd>Brute force 58 FPS · grid 60 FPS</dd>
+                        <dt>600 balls</dt>
+                        <dd>Brute force 20 FPS · grid 60 FPS</dd>
+                    </dl>
+                    <p class="note">Measured on an Intel Core 7 150U with a 60 FPS target.</p>
+                </div>
+            </section>
+
+            <section class="section" id="challenges">
+                <h2 class="section-label">Challenges</h2>
+                <div class="section-body">
+                    <p>The first version only swapped x-velocities using the 1D elastic collision formula, which broke as soon as balls hit vertically or stacked. Rewriting it as 2D vector impulses along the collision normal fixed it at any angle.</p>
+                    <p>Input was also silently dropping, because <code>pygame.event.get()</code> was being called twice per frame and the second call got an empty queue.</p>
+                </div>
+            </section>
+
+            <section class="section" id="learned">
+                <h2 class="section-label">What I learned</h2>
+                <div class="section-body">
+                    <ul class="plain-list">
+                        <li>Turning a 1D collision formula into 2D vector-based impulse physics.</li>
+                        <li>Why position correction and velocity response need to be handled separately.</li>
+                        <li>Measuring an O(n²) bottleneck and fixing it with spatial partitioning.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <nav class="write-up-nav" aria-label="Project navigation">
+                <a href="../projects.html">&larr; All projects</a>
+                <a href="rubiks-cube-solver.html">Next: Rubik's Cube Solver &rarr;</a>
+            </nav>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+</html>

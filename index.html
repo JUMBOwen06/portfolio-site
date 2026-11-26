@@ -10,12 +10,12 @@
 
 <body>
     <div class="page">
-
         <header class="site-header">
-            <nav class="navbar" aria-label="Main navigation">
+            <a class="site-name" href="index.html">Owen Fugger</a>
+            <nav aria-label="Main navigation">
                 <ul class="nav-links">
                     <li><a href="index.html" aria-current="page">Home</a></li>
-                    <li><a href="about.html">About Me</a></li>
+                    <li><a href="about.html">About</a></li>
                     <li><a href="projects.html">Projects</a></li>
                     <li><a href="resume.html">Resume</a></li>
                 </ul>
@@ -23,54 +23,99 @@
         </header>
 
         <main>
+            <section class="intro">
+                <h1>Owen Fugger</h1>
+                <p class="lede">I got into computers by taking things apart, starting with a digital camera that shocked me more than once. Now I'm a third-year computer science student at Dalhousie, building software in Python and C.</p>
+                <p>Looking for a co-op or internship.</p>
+                <ul class="intro-links">
+                    <!-- once resume.pdf exists, point this at it -->
+                    <li><a href="resume.html">Resume</a></li>
+                    <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                    <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+                </ul>
+            </section>
 
-            <!-- Hero: headline, availability, buttons, contact links -->
-            <section class="hero">
-                <div class="hero-content">
-                    <p class="hero-name">Owen Fugger</p>
-                    <h1 class="hero-headline">Computer science student at Dalhousie, building software in Python and C.</h1>
-
-                    <!-- TODO: replace the bracketed placeholders with your term and dates -->
-                    <p class="availability">Seeking a co-op or internship for [TERM], available [START DATE] to [END DATE].</p>
-
-                    <div class="hero-buttons">
-                        <a class="btn btn-primary" href="projects.html">View my projects</a>
-                        <a class="btn btn-secondary" href="resume.html">Resume</a>
-                    </div>
-
-                    <ul class="social-links">
-                        <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-                        <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
-                        <!-- TODO: replace with your real email address -->
-                        <li><a href="mailto:your-email@example.com">Email</a></li>
-                    </ul>
+            <section class="section" id="now">
+                <h2 class="section-label">Now</h2>
+                <div class="section-body">
+                    <!-- Update this every month -->
+                    <p>Building a Rubik's Cube solver in C, taking computer architecture and French, and working through boot.dev's backend course.</p>
                 </div>
             </section>
 
-            <!-- Featured projects: one card per project -->
-            <section class="featured-projects" id="projects">
-                <h2>Featured Projects</h2>
-
-                <div class="project-grid">
-                    <div class="project-card">
-                        <h3>Shelf-Wise</h3>
-                        <p class="description">Full-stack inventory management application designed for small businesses.</p>
-                        <p class="meta tech">Python • FastAPI • React • SQLite</p>
-                        <p class="meta status">In Progress • 2026-Present</p>
-                        <div class="project-links">
-                            <!-- TODO: point this at the Shelf-Wise repo once it exists -->
-                            <a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <section class="section" id="projects">
+                <h2 class="section-label">Selected work</h2>
+                <div class="section-body">
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/black-history-hub.html">Black History Hub</a></h3>
+                            <span class="entry-date">Nov 2026 · HubHacks</span>
                         </div>
-                    </div>
+                        <p>Search platform for African Canadian history records across 22 institutions, built for the Black Cultural Centre for Nova Scotia.</p>
+                        <p class="tech">Python · FastAPI · SQLite · JavaScript</p>
+                    </article>
+
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/ball-physics-sim.html">Ball Physics Sim</a></h3>
+                            <span class="entry-date">Nov 2026</span>
+                        </div>
+                        <p>Momentum-based 2D collisions. A spatial grid keeps 600 balls at 60 FPS, where brute force drops to 20.</p>
+                        <p class="tech">Python · pygame</p>
+                    </article>
+
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/rubiks-cube-solver.html">Rubik's Cube Solver</a></h3>
+                            <span class="entry-date">Aug 2026 – present</span>
+                        </div>
+                        <p>A 3x3 cube solver in C with a 3D OpenGL viewer.</p>
+                        <p class="tech">C · OpenGL</p>
+                    </article>
+
+                    <p class="entry-links more-link"><a href="projects.html">All projects</a></p>
                 </div>
             </section>
 
+            <section class="section" id="skills">
+                <h2 class="section-label">Skills</h2>
+                <div class="section-body">
+                    <dl class="facts">
+                        <dt>Languages</dt>
+                        <dd>Python, C, Java, HTML, CSS</dd>
+                        <dt>Tools</dt>
+                        <dd>Git, GitHub, Linux (Ubuntu), pygame, OpenGL</dd>
+                        <dt>Learning</dt>
+                        <dd>Backend development, cybersecurity</dd>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="section" id="experience">
+                <h2 class="section-label">Experience</h2>
+                <div class="section-body">
+                    <dl class="facts">
+                        <dt>Michelin</dt>
+                        <dd>Summer Student Production Operator, 2025 – present</dd>
+                        <dt>Nova Scotia Health</dt>
+                        <dd>IT Co-op Student, 2023 – 2024</dd>
+                        <dt>14 Wing Greenwood</dt>
+                        <dd>IT Co-op Student, 2023</dd>
+                        <dt>AVRCE</dt>
+                        <dd>IT Co-op Student, 2022 – 2024</dd>
+                    </dl>
+                    <p class="entry-links more-link"><a href="resume.html">Full resume</a></p>
+                </div>
+            </section>
         </main>
 
         <footer class="site-footer">
-            <p>&copy; 2026 Owen Fugger. All rights reserved.</p>
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
         </footer>
-
     </div>
 </body>
 </html>

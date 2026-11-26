@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rubik's Cube Solver: a 3x3 cube solver in C with a 3D OpenGL viewer, by Owen Fugger.">
+    <title>Rubik's Cube Solver | Owen Fugger</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+
+<body>
+    <div class="page">
+        <header class="site-header">
+            <a class="site-name" href="../index.html">Owen Fugger</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="../resume.html">Resume</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="page-title">
+                <h1>Rubik's Cube Solver</h1>
+                <p>A 3x3 Rubik's Cube solver written in C, with a 3D OpenGL viewer.</p>
+                <ul class="project-meta">
+                    <li><strong>Role</strong> Solo</li>
+                    <li><strong>When</strong> August 2026 – present</li>
+                    <li><strong>Stack</strong> C, OpenGL, GLFW, Make</li>
+                    <li><a href="https://github.com/JUMBOwen06/rubiks-cube-solver" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+                </ul>
+            </div>
+
+            <section class="section" id="overview">
+                <h2 class="section-label">Overview</h2>
+                <div class="section-body">
+                    <p>A command-line tool and a 3D viewer for a 3x3 Rubik's Cube, with a solver on the way. It's early in development.</p>
+                </div>
+            </section>
+
+            <section class="section" id="status">
+                <h2 class="section-label">Done so far</h2>
+                <div class="section-body">
+                    <ul class="plain-list">
+                        <li>Cube state representation, with all 12 face moves (U, D, R, L, F, B and their inverses).</li>
+                        <li>An OpenGL window skeleton using GLFW and glad that builds and runs.</li>
+                        <li>A Makefile that builds both the CLI and the viewer.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="how">
+                <h2 class="section-label">Design</h2>
+                <div class="section-body">
+                    <p>The cube logic has no OpenGL dependency. The CLI and the solver only use <code>cube.c</code> and <code>moves.c</code>, while everything graphical (window, shaders, mesh, camera, animation) lives separately under <code>src/render/</code>. That means the solver can be built and tested without ever opening a window.</p>
+                </div>
+            </section>
+
+            <section class="section" id="next">
+                <h2 class="section-label">Next</h2>
+                <div class="section-body">
+                    <ul class="plain-list">
+                        <li>A move-notation parser and a scramble function.</li>
+                        <li>A test harness that checks every move against its inverse.</li>
+                        <li>A solver using the beginner's layer-by-layer method.</li>
+                        <li>Rendering the cube in OpenGL, with animated moves.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- add a "Challenges" section once you hit one worth writing about, and a screenshot of the viewer once the cube renders. -->
+
+            <nav class="write-up-nav" aria-label="Project navigation">
+                <a href="../projects.html">&larr; All projects</a>
+                <a href="finance-tracker.html">Next: Personal Finance Tracker &rarr;</a>
+            </nav>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+</html>

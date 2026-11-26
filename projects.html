@@ -3,36 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Projects by Owen Fugger, including Black History Hub, a ball physics simulation in Python and a Rubik's Cube solver in C.">
     <title>Projects | Owen Fugger</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
-
 <body>
-    <header>
-        <nav class="navbar">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Me</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="resume.html">Resume</a></li>
+    <div class="page">
+        <header class="site-header">
+            <a class="site-name" href="index.html">Owen Fugger</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="resume.html">Resume</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="page-title">
+                <h1>Projects</h1>
+                <p>Things I've built, and what each one taught me. Click a title for the full write-up.</p>
+            </div>
+
+            <section class="section">
+                <h2 class="section-label">Main projects</h2>
+                <div class="section-body">
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/black-history-hub.html">Black History Hub</a></h3>
+                            <span class="entry-date">Nov 2026 · HubHacks</span>
+                        </div>
+                        <p>Search platform for African Canadian history records across 22 institutions, built for the Black Cultural Centre for Nova Scotia at a hackathon.</p>
+                        <p class="tech">Python · FastAPI · SQLite · JavaScript</p>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/ball-physics-sim.html">Ball Physics Sim</a></h3>
+                            <span class="entry-date">Nov 2026</span>
+                        </div>
+                        <p>Throw balls with the mouse and watch momentum-based collisions. A spatial grid keeps 600 balls at 60 FPS, where brute force drops to 20.</p>
+                        <p class="tech">Python · pygame</p>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/rubiks-cube-solver.html">Rubik's Cube Solver</a></h3>
+                            <span class="entry-date">Aug 2026 – present</span>
+                        </div>
+                        <p>A 3x3 cube solver in C with a 3D OpenGL viewer. All 12 face moves are working; the solver is next.</p>
+                        <p class="tech">C · OpenGL · GLFW · Make</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section">
+                <h2 class="section-label">Smaller projects</h2>
+                <div class="section-body">
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="https://github.com/JUMBOwen06/contrast-ratio-checker" target="_blank" rel="noopener noreferrer">Contrast Ratio Checker</a></h3>
+                            <span class="entry-date">Nov 2026</span>
+                        </div>
+                        <p>Calculates the WCAG contrast ratio between two hex colours, the same check used for this site's colours.</p>
+                        <p class="tech">Python</p>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/finance-tracker.html">Personal Finance Tracker</a></h3>
+                            <span class="entry-date">Feb 2026</span>
+                        </div>
+                        <p>Command-line finance tracker in C with file-based storage and Hill cipher encryption, built as a pair project.</p>
+                        <p class="tech">C</p>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>IT Support Ticket System</h3>
+                            <span class="entry-date">Sep – Dec 2025</span>
+                        </div>
+                        <p>A command-line support ticket management system in Java.</p>
+                        <p class="tech">Java</p>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/portfolio-site.html">This website</a></h3>
+                            <span class="entry-date">2026 – present</span>
+                        </div>
+                        <p>This portfolio, hand-written in HTML and CSS with no frameworks or templates.</p>
+                        <p class="tech">HTML · CSS</p>
+                    </article>
+                    <!-- To add a project: copy an <article class="entry"> block above,
+                         and make a write-up from projects/ball-physics-sim.html -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             </ul>
-        </nav>
-
-        <h1>Projects</h1>
-    </header>
-
-
-
-
-
-
-    <footer>
-        <p>&copy; October 2026 Owen Fugger. All rights reserved</p>
-        <ul class="footer-links">
-            <li><a href="https://github.com/JUMBOwen06" target="_blank">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank"> LinkedIn</a></li>
-        </ul>
-    </footer>
+        </footer>
+    </div>
 </body>
 </html>

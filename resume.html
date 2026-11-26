@@ -3,31 +3,190 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Resume of Owen Fugger, computer science student at Dalhousie University with three IT co-op placements.">
     <title>Resume | Owen Fugger</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 
-
 <body>
-    <header>
-        <nav class="navbar">
-            <ul class="nav-links">
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About Me</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="resume.html">Resume</a></li>
+    <div class="page">
+        <header class="site-header">
+            <a class="site-name" href="index.html">Owen Fugger</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="projects.html">Projects</a></li>
+                    <li><a href="resume.html" aria-current="page">Resume</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="page-title">
+                <h1>Resume</h1>
+                <!-- export a web version of your resume WITHOUT your phone number
+                     and references, save it here as resume.pdf, then uncomment:
+                <p><a href="resume.pdf" download>Download as PDF</a></p> -->
+            </div>
+
+            <section class="section" id="education">
+                <h2 class="section-label">Education</h2>
+                <div class="section-body">
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Dalhousie University</h3>
+                            <span class="entry-date">Sep 2026 – present</span>
+                        </div>
+                        <p>Bachelor of Computer Science · Halifax, NS</p>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Acadia University</h3>
+                            <span class="entry-date">Sep 2024 – Mar 2026</span>
+                        </div>
+                        <p>Bachelor of Computer Science · Wolfville, NS</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="experience">
+                <h2 class="section-label">Experience</h2>
+                <div class="section-body">
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Summer Student Production Operator, Michelin</h3>
+                            <span class="entry-date">May 2025 – present</span>
+                        </div>
+                        <ul>
+                            <li>Operated and monitored production equipment, identifying operational abnormalities.</li>
+                            <li>Helped troubleshoot equipment issues and implement corrective actions.</li>
+                            <li>Performed quality inspections and handled production materials.</li>
+                            <li>Followed production procedures and schedules in a safety-focused environment.</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/black-history-hub.html">HubHacks 2026, Team Fivefold</a></h3>
+                            <span class="entry-date">Nov 2026</span>
+                        </div>
+                        <ul>
+                            <li>Built Black History Hub with my team, a search platform for the Black Cultural Centre for Nova Scotia covering 43 verified records from 22 institutions.</li>
+                            <li>Delivered a working prototype with a FastAPI and SQLite backend, full-text search, filters and an anonymous usage dashboard.</li>
+                            <!-- add one bullet on what was built or led -->
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>IT Co-op Student, Nova Scotia Health</h3>
+                            <span class="entry-date">Oct 2023 – Dec 2024</span>
+                        </div>
+                        <ul>
+                            <li>Deployed and replaced workstations.</li>
+                            <li>Helped resolve network-related issues.</li>
+                            <li>Supported inventory management and equipment moves.</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>IT Co-op Student, 14 Wing Greenwood</h3>
+                            <span class="entry-date">Sep 2023 – Dec 2023</span>
+                        </div>
+                        <ul>
+                            <li>Gained professional IT experience in a large organization, with exposure to enterprise-scale systems.</li>
+                            <li>Worked within established procedures and security requirements.</li>
+                        </ul>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>IT Co-op Student, AVRCE</h3>
+                            <span class="entry-date">Sep 2022 – May 2024</span>
+                        </div>
+                        <ul>
+                            <li>Helped IT staff diagnose and resolve technical issues across multiple schools.</li>
+                            <li>Installed and maintained hardware including printers, projectors and SMART Boards.</li>
+                            <li>Supported end users and helped improve how technology was used in classrooms.</li>
+                        </ul>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="projects">
+                <h2 class="section-label">Projects</h2>
+                <div class="section-body">
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/ball-physics-sim.html">Ball Physics Sim</a></h3>
+                            <span class="entry-date">Nov 2026</span>
+                        </div>
+                        <p>2D physics simulation with impulse-based collisions; a spatial grid raised 600-ball performance from 20 to 60 FPS.</p>
+                        <p class="tech">Python · pygame</p>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/rubiks-cube-solver.html">Rubik's Cube Solver</a></h3>
+                            <span class="entry-date">Aug 2026 – present</span>
+                        </div>
+                        <p>Cube-solving application with a 3D viewer; cube logic is kept separate from rendering so the solver builds and tests without a window.</p>
+                        <p class="tech">C · OpenGL · GLFW · Make</p>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="projects/finance-tracker.html">Personal Finance Tracker</a></h3>
+                            <span class="entry-date">Feb 2026</span>
+                        </div>
+                        <p>Command-line finance tracker with file-based CRUD and Hill cipher encryption for stored data.</p>
+                        <p class="tech">C</p>
+                    </article>
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>IT Support Ticket System</h3>
+                            <span class="entry-date">Sep 2025 – Dec 2025</span>
+                        </div>
+                        <p>Command-line support ticket management system.</p>
+                        <p class="tech">Java</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section" id="skills">
+                <h2 class="section-label">Skills</h2>
+                <div class="section-body">
+                    <dl class="facts">
+                        <dt>Languages</dt>
+                        <dd>Python, C, Java, HTML &amp; CSS</dd>
+                        <dt>Tools</dt>
+                        <dd>Git, GitHub, Linux (Ubuntu), pygame, OpenGL, Make</dd>
+                        <dt>Concepts</dt>
+                        <dd>Object-oriented programming</dd>
+                        <dt>Spoken</dt>
+                        <dd>French (intermediate)</dd>
+                    </dl>
+                </div>
+            </section>
+
+            <section class="section" id="certifications">
+                <h2 class="section-label">Certifications</h2>
+                <div class="section-body">
+                    <dl class="facts">
+                        <dt>Lockout/Tagout</dt>
+                        <dd>June 2025</dd>
+                        <dt>WHMIS</dt>
+                        <dd>June 2025</dd>
+                        <dt>Emergency First Aid</dt>
+                        <dd>November 2021</dd>
+                    </dl>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
             </ul>
-        </nav>
-
-        <h1>Resume</h1>
-    </header>
-
-    <footer>
-        <p>&copy; October 2026 Owen Fugger. All rights reserved</p>
-        <ul class="footer-links">
-            <li><a href="https://github.com/JUMBOwen06" target="_blank">GitHub</a></li>
-            <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank"> LinkedIn</a></li>
-        </ul>
-    </footer>
+        </footer>
+    </div>
 </body>
 </html>
