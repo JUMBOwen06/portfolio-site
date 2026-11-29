@@ -364,6 +364,15 @@ figcaption {
     margin-bottom: 1.25rem;
 }
 
+.interests {
+  list-style: none;
+  padding: 0;
+}
+.interests li {
+  margin-bottom: 0.75rem;
+  line-height: 1.5;
+}
+
 /* =========================================================
    8. Footer
    ========================================================= */

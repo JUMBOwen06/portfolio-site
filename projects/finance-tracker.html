@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Personal Finance Tracker: a command-line finance tracker in C with Hill cipher encryption, by Owen Fugger and Nish Patel.">
+    <meta name="description" content="Personal Finance Tracker: a command-line finance tracker in C with Hill cipher password encryption, by Owen Fugger and Nish Patel.">
     <title>Personal Finance Tracker | Owen Fugger</title>
     <link rel="stylesheet" href="../styles.css">
 </head>
@@ -25,21 +25,28 @@
         <main>
             <div class="page-title">
                 <h1>Personal Finance Tracker</h1>
-                <p>A command-line finance tracker written in C, with encrypted file storage.</p>
+                <p>A command-line finance tracker written in C, with Hill cipher password encryption.</p>
                 <ul class="project-meta">
                     <li><strong>Role</strong> Pair project with Nish Patel</li>
                     <li><strong>When</strong> February 2026</li>
                     <li><strong>Stack</strong> C</li>
-                    <!-- no public repo found on GitHub or private, add the link here:
-                    <li><a href="https://github.com/..." target="_blank" rel="noopener noreferrer">Source on GitHub</a></li> -->
+                    <li><a href="https://github.com/NishPatelCodes/Personal-Finance-Tracker" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
                 </ul>
             </div>
 
             <section class="section" id="overview">
                 <h2 class="section-label">Overview</h2>
                 <div class="section-body">
-                    <p>A command-line program for keeping track of personal finances. Records are saved to a file and can be created, read, updated and deleted, and the stored data is encrypted with a Hill cipher.</p>
-                    <p class="todo">TODO: what can a user actually track (income, expenses, categories, totals)?</p>
+                    <p>A command-line program for tracking income and expenses. Users register and log in, then add and manage transactions, search and filter them, and generate reports.</p>
+                    <ul class="plain-list">
+                        <li>User registration and login, with passwords encrypted using a Hill cipher</li>
+                        <li>Add, delete, update and view transactions</li>
+                        <li>Search transactions by date</li>
+                        <li>Filter transactions by category or type (income or expense)</li>
+                        <li>Overall financial report: total income, total expenses and net balance</li>
+                        <li>Category breakdown report</li>
+                        <li>Export a summary report to a .txt file</li>
+                    </ul>
                 </div>
             </section>
 
@@ -47,10 +54,12 @@
                 <h2 class="section-label">How it works</h2>
                 <div class="section-body">
                     <ul class="plain-list">
-                        <li><strong>Storage:</strong> file-based CRUD (create, read, update, delete).</li>
-                        <li><strong>Encryption:</strong> stored data is encrypted with a Hill cipher, which encrypts blocks of letters by multiplying them by a key matrix.</li>
+                        <li><strong>Storage:</strong> each user has their own transactions file in CSV format (id, date, category, description, amount, type). Usernames and encrypted passwords are kept in a separate users file.</li>
+                        <li><strong>In memory:</strong> the program never loads the whole file. It reads one line at a time and parses each line into a <code>Transaction</code> struct.</li>
+                        <li><strong>Updating and deleting:</strong> the file is copied line by line into a temporary file, with the target transaction changed or skipped, and the temporary file then replaces the original. IDs are assigned automatically by finding the highest existing ID.</li>
+                        <li><strong>Encryption:</strong> passwords are encrypted with a Hill cipher, which splits the text into pairs of letters and multiplies each pair by a 2&times;2 key matrix, mod 26. At login, the entered password is encrypted the same way and compared to the stored value, so it never has to be decrypted.</li>
+                        <li><strong>My part:</strong> I built the Hill cipher encryption and the transaction CRUD operations.</li>
                     </ul>
-                    <p class="todo">TODO: how is the data held in memory (structs, linked lists)? Which parts did you build?</p>
                 </div>
             </section>
 
@@ -58,7 +67,23 @@
                 <h2 class="section-label">Challenges</h2>
                 <div class="section-body">
                     <p>The hardest part wasn't the code: it was deciding which features to build over others. Working in a pair, we had to agree on those decisions before we started coding instead of either of us making them alone.</p>
-                    <p class="todo">TODO: add one technical challenge too (a memory bug, a tricky pointer issue), and how you fixed it.</p>
+                    <p>On the technical side, the Hill cipher only works on pairs of letters, so a password with an odd number of characters can't be encrypted as is. I solved this by padding odd-length passwords with an extra "a" before encrypting.</p>
+                    <p>For the CRUD operations, we needed a simple way to point at one transaction without making the user search by date, category or description. Every transaction gets an automatic ID, one higher than the current highest, and updating or deleting works by entering that ID.</p>
+                </div>
+            </section>
+
+            <section class="section" id="limitations">
+                <h2 class="section-label">Limitations</h2>
+                <div class="section-body">
+                    <p>The Hill cipher was a good way to learn matrix-based encryption, but it isn't secure enough for real passwords:</p>
+                    <ul class="plain-list">
+                        <li>The key matrix is hard-coded in the source code, so anyone who reads the code can reverse the encryption.</li>
+                        <li>Only the letters a&ndash;z are handled properly. Digits and symbols fall outside the alphabet and produce characters outside a&ndash;z.</li>
+                        <li>Passwords are converted to lowercase first, so they aren't case sensitive.</li>
+                        <li>Because of the padding, a password like "abc" encrypts the same as "abca".</li>
+                        <li>Identical passwords always produce identical output.</li>
+                    </ul>
+                    <p>A real app would hash passwords with a salt instead, using something like bcrypt or Argon2, so stored passwords can't be turned back into the originals.</p>
                 </div>
             </section>
 
@@ -67,7 +92,7 @@
                 <div class="section-body">
                     <ul class="plain-list">
                         <li>Working in a pair changes the whole process: scope has to be agreed up front.</li>
-                        <li>Practical C: pointers, heap memory, linked lists and file I/O.</li>
+                        <li>Practical C: structs, pointers, parsing CSV and file I/O, including safely rewriting a file through a temporary copy.</li>
                         <li>How a classical cipher like the Hill cipher works, and putting it into a real program.</li>
                     </ul>
                 </div>
