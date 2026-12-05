@@ -25,8 +25,7 @@
         <main>
             <div class="page-title">
                 <h1>Resume</h1>
-                <!-- export a web version of the resume then uncomment:
-                <p><a href="resume.pdf" download>Download as PDF</a></p> -->
+                <p><a href="resume.pdf" download>Download as PDF</a></p>
             </div>
 
             <section class="section" id="education">
@@ -52,6 +51,8 @@
             <section class="section" id="experience">
                 <h2 class="section-label">Experience</h2>
                 <div class="section-body">
+
+                    <!-- Michelin -->
                     <article class="entry">
                         <div class="entry-head">
                             <h3>Summer Student Production Operator, Michelin</h3>
@@ -65,23 +66,7 @@
                         </ul>
                     </article>
 
-
-
-                    <article class="entry">
-                        <div class="entry-head">
-                            <h3>Stock Unloader, Walmart</h3>
-                            <span class="entry-date">Oct 2025 - March 2026</span>
-                        </div>
-                        <ul>
-                            <li>Unload freezer, dairy, pantry, and toy freight trucks with pallet jacks, sorting items into department pallets</li>
-                            <li>Stock organized pallets on the sales floor and store extra inventory in a timely manner</li>
-                            <li>Operate a cardboard baler and complete safety sweep logs while keeping the receiving area organized</li>
-                        </ul>
-                    </article>
-
-
-
-
+                    <!-- Hub hacks -->
                     <article class="entry">
                         <div class="entry-head">
                             <h3><a href="projects/black-history-hub.html">HubHacks 2026, Team Fivefold</a></h3>
@@ -90,9 +75,24 @@
                         <ul>
                             <li>Built Black History Hub with my team, a search platform for the Black Cultural Centre for Nova Scotia covering 43 verified records from 22 institutions.</li>
                             <li>Delivered a working prototype with a FastAPI and SQLite backend, full-text search, filters and an anonymous usage dashboard.</li>
-                            <!-- add one bullet on what was built or led -->
+                            <li>Led accessibility and responsive design, checking colour contrast and testing layouts on mobile and desktop</li>
                         </ul>
                     </article>
+
+                    <!-- Walmart -->
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3>Stock Unloader, Walmart</h3>
+                            <span class="entry-date">Oct 2025 - March 2026</span>
+                        </div>
+                        <ul>
+                            <li>Unloaded freezer, dairy, pantry, and toy freight trucks with pallet jacks, sorting items into department pallets.</li>
+                            <li>Stocked organized pallets on the sales floor and store extra inventory in a timely manner.</li>
+                            <li>Operated a cardboard baler and complete safety sweep logs while keeping the receiving area organized.</li>
+                        </ul>
+                    </article>
+
+                    <!-- NSH Coop -->
                     <article class="entry">
                         <div class="entry-head">
                             <h3>IT Co-op Student, Nova Scotia Health</h3>
@@ -104,6 +104,8 @@
                             <li>Supported inventory management and equipment moves.</li>
                         </ul>
                     </article>
+
+                    <!-- 14 Wing Coop -->
                     <article class="entry">
                         <div class="entry-head">
                             <h3>IT Co-op Student, 14 Wing Greenwood</h3>
@@ -114,6 +116,8 @@
                             <li>Worked within established procedures and security requirements.</li>
                         </ul>
                     </article>
+
+                    <!-- AVRCE Coop -->
                     <article class="entry">
                         <div class="entry-head">
                             <h3>IT Co-op Student, AVRCE</h3>
@@ -123,6 +127,7 @@
                             <li>Helped IT staff diagnose and resolve technical issues across multiple schools.</li>
                             <li>Installed and maintained hardware including printers, projectors and SMART Boards.</li>
                             <li>Supported end users and helped improve how technology was used in classrooms.</li>
+                            <li>Diagnosed and repaired different models of Chromebooks</li>
                         </ul>
                     </article>
                 </div>
@@ -131,6 +136,8 @@
             <section class="section" id="projects">
                 <h2 class="section-label">Projects</h2>
                 <div class="section-body">
+
+                    <!-- Ball Physics Sim -->
                     <article class="entry">
                         <div class="entry-head">
                             <h3><a href="projects/ball-physics-sim.html">Ball Physics Sim</a></h3>
@@ -139,6 +146,18 @@
                         <p>2D physics simulation with impulse-based collisions; a spatial grid raised 600-ball performance from 20 to 60 FPS.</p>
                         <p class="tech">Python · pygame</p>
                     </article>
+
+                    <!-- Contrast Ratio Checker -->
+                    <article class="entry">
+                        <div class="entry-head">
+                            <h3><a href="https://github.com/JUMBOwen06/contrast-ratio-checker" target="_blank" rel="noopener noreferrer">Contrast Ratio Checker</a></h3>
+                            <span class="entry-date">Nov 2026</span>
+                        </div>
+                        <p>Calculates the WCAG contrast ratio between two hex colours using relative luminance; used to verify this site's colour palette.</p>
+                        <p class="tech">Python</p>
+                    </article>
+
+                    <!-- Rubik's Cube -->
                     <article class="entry">
                         <div class="entry-head">
                             <h3><a href="projects/rubiks-cube-solver.html">Rubik's Cube Solver</a></h3>
@@ -147,14 +166,18 @@
                         <p>Cube-solving application with a 3D viewer; cube logic is kept separate from rendering so the solver builds and tests without a window.</p>
                         <p class="tech">C · OpenGL · GLFW · Make</p>
                     </article>
+
+                    <!-- Finance tracker -->
                     <article class="entry">
                         <div class="entry-head">
                             <h3><a href="projects/finance-tracker.html">Personal Finance Tracker</a></h3>
                             <span class="entry-date">Feb 2026</span>
                         </div>
-                        <p>Command-line finance tracker with file-based CRUD and Hill cipher encryption for stored data.</p>
+                        <p>Command-line finance tracker with file-based CRUD and Hill cipher password encryption.</p>
                         <p class="tech">C</p>
                     </article>
+
+                    <!-- IT Support System -->
                     <article class="entry">
                         <div class="entry-head">
                             <h3>IT Support Ticket System</h3>
@@ -175,7 +198,7 @@
                         <dt>Tools</dt>
                         <dd>Git, GitHub, Linux (Ubuntu), pygame, OpenGL, Make</dd>
                         <dt>Concepts</dt>
-                        <dd>Object-oriented programming</dd>
+                        <dd>Object-oriented programming, data structures, memory management in C, web accessibility (WCAG AA)</dd>
                         <dt>Spoken</dt>
                         <dd>French (intermediate)</dd>
                     </dl>

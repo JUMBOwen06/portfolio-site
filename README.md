@@ -32,16 +32,8 @@ projects/        Individual project write-ups (Black History Hub, Ball Physics S
                  Rubik's Cube Solver, ...)
 images/          Photos and demo videos
 CNAME            Custom domain for GitHub Pages
-```
-
-## Running locally
-
-No build step. Clone the repo and open `index.html` in a browser:
 
 ```
-git clone https://github.com/JUMBOwen06/<portfolio-site>.git
-```
-
 ## Contact
 
 - GitHub: [JUMBOwen06](https://github.com/JUMBOwen06)
