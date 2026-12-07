@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Contrast Ratio Checker: a web tool that checks two hex colours against the WCAG contrast standards, by Owen Fugger.">
+    <title>Contrast Ratio Checker | Owen Fugger</title>
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="icon" href="../icons/favicon.ico" sizes="32x32">
+    <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+</head>
+
+<body>
+    <div class="page">
+        <header class="site-header">
+            <a class="site-name" href="../index.html">Owen Fugger</a>
+            <nav aria-label="Main navigation">
+                <ul class="nav-links">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="../about.html">About</a></li>
+                    <li><a href="../projects.html" aria-current="page">Projects</a></li>
+                    <li><a href="../resume.html">Resume</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <main>
+            <div class="page-title">
+                <h1>Contrast Ratio Checker</h1>
+                <p>A web tool that calculates the contrast ratio between two hex colours and checks it against the WCAG accessibility standards.</p>
+                <ul class="project-meta">
+                    <li><strong>Role</strong> Solo</li>
+                    <li><strong>When</strong> November&ndash;December 2026</li>
+                    <li><strong>Stack</strong> JavaScript, HTML, CSS, Python</li>
+                    <li><a href="https://jumbowen06.github.io/contrast-ratio-checker/" target="_blank" rel="noopener noreferrer">Live demo</a></li>
+                    <li><a href="https://github.com/JUMBOwen06/contrast-ratio-checker" target="_blank" rel="noopener noreferrer">Source on GitHub</a></li>
+                </ul>
+            </div>
+
+            <section class="section" id="demo">
+                <h2 class="section-label">Demo</h2>
+                <div class="section-body">
+                    <figure>
+                        <img src="../images/contrast-checker-ss.png" width="2045" height="1112" loading="lazy" alt="The contrast checker page with #fff and #000 entered, showing a 21.00:1 ratio that is WCAG AAA compliant for normal and large text">
+                        <figcaption>White on black gives the maximum ratio of 21:1, AAA compliant for all text sizes.</figcaption>
+                    </figure>
+                </div>
+            </section>
+
+            <section class="section" id="overview">
+                <h2 class="section-label">Overview</h2>
+                <div class="section-body">
+                    <p>Enter two hex colours and the page shows their contrast ratio and whether the pair passes WCAG AA and AAA for normal and large text. It accepts codes with or without <code>#</code>, including shorthand like <code>#fff</code>, and results are announced to screen readers. It started as a Python command-line prototype, and the webpage is now the main tool, with the same logic rewritten in JavaScript.</p>
+                </div>
+            </section>
+
+            <section class="section" id="problem">
+                <h2 class="section-label">Problem</h2>
+                <div class="section-body">
+                    <p>Text that doesn't contrast enough with its background is hard to read, especially for people with low vision. I wanted to check the colours for this site myself and understand the maths behind the ratio, instead of trusting an online tool I didn't understand.</p>
+                </div>
+            </section>
+
+            <section class="section" id="how">
+                <h2 class="section-label">How it works</h2>
+                <div class="section-body">
+                    <ul class="plain-list">
+                        <li><strong>Hex to RGB:</strong> the hex code is split into red, green and blue channels from 0 to 255.</li>
+                        <li><strong>Linearization:</strong> each channel is scaled to 0&ndash;1 and run through the sRGB formula, which undoes the gamma curve screens apply.</li>
+                        <li><strong>Relative luminance:</strong> the channels are weighted (green counts most, blue least) to match how bright the eye sees each colour.</li>
+                        <li><strong>Contrast ratio:</strong> (lighter + 0.05) / (darker + 0.05), compared against the WCAG thresholds of 4.5:1 and 7:1 for normal text, and 3:1 and 4.5:1 for large text.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section class="section" id="challenges">
+                <h2 class="section-label">Challenges</h2>
+                <div class="section-body">
+                    <p>Testing the prototype turned up two input bugs: a colour without the <code>#</code> gave a wrong answer with no error, and shorthand codes like <code>#fff</code> crashed it. I fixed both by normalizing the input first, expanding 3-digit codes and rejecting invalid ones with a clear message instead of a wrong result.</p>
+                    <p>To put it on the web, I could have kept the Python logic behind a Flask API or rewritten it in JavaScript. I chose JavaScript because the whole calculation is a few lines of arithmetic, so Python's speed or libraries gave no advantage. Running it in the browser means there's no server to set up or keep running: anyone can open the HTML file directly and it works, with results appearing instantly and no network request.</p>
+                </div>
+            </section>
+
+            <section class="section" id="learned">
+                <h2 class="section-label">What I learned</h2>
+                <div class="section-body">
+                    <ul class="plain-list">
+                        <li>How screens encode brightness with gamma, and why colours must be linearized before comparing them.</li>
+                        <li>How the WCAG contrast thresholds work for different text sizes.</li>
+                        <li>Validating user input so it fails clearly instead of returning a wrong answer.</li>
+                        <li>Porting a Python prototype to JavaScript for the web.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <nav class="write-up-nav" aria-label="Project navigation">
+                <a href="../projects.html">&larr; All projects</a>
+                <a href="finance-tracker.html">Next: Personal Finance Tracker &rarr;</a>
+            </nav>
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+</html>
+    
