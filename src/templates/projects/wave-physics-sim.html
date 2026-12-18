@@ -54,5 +54,18 @@
     <p class="note">Keep tension below 1, or the string blows up.</p>
 </section>
 
-{# TODO (Owen): add Challenges and What I learned sections, like the other write-ups. #}
+<section class="section prose">
+    <h2>Challenges</h2>
+    <h3>Nodes moved erratically</h3>
+    <p>With the tension set too high, each node overshot its neighbours every frame, so the string jittered and then blew up. Keeping tension below 1 fixed it, so the Up key now stops at 0.9.</p>
+</section>
+
+<section class="section">
+    <h2>What I learned</h2>
+    <ul class="bullets">
+        <li>How one simple rule between neighbouring nodes is enough to make waves travel and reflect.</li>
+        <li>Why a simulation that steps forward frame by frame can blow up when a setting is pushed too far.</li>
+        <li>How fixed and free ends change the way a wave bounces back.</li>
+    </ul>
+</section>
 {% endblock %}
