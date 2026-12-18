@@ -20,7 +20,7 @@ STATIC = ROOT / "static"
 OUT = ROOT / "_site"
 SITE_URL = "https://owenfugger.ca/"
 # Tutoring form ID from formspree.io (the part after /f/ in its endpoint).
-# Empty keeps the form switched off and the page out of search results.
+# Empty keeps the form hidden and shows a LinkedIn message instead.
 FORMSPREE_ID = ""
 
 # Top-level pages: (template, output path, in sitemap)
@@ -29,7 +29,7 @@ PAGES = [
     ("about.html", "about.html", True),
     ("projects.html", "projects.html", True),
     ("resume.html", "resume.html", True),
-    ("tutoring.html", "tutoring.html", bool(FORMSPREE_ID)),  # indexed once the form works
+    ("tutoring.html", "tutoring.html", True),
 ]
 
 

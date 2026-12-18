@@ -2,14 +2,6 @@
 
 {% block title %}Tutoring | Owen Fugger{% endblock %}
 {% block description %}Tutoring for Dalhousie computer science students in CSCI 1120 Computer Systems and CSCI 1170 Web Design and Development. $30 an hour, online or on campus.{% endblock %}
-{% block head %}
-{% if formspree_id %}
-{{ super() }}
-{% else %}
-{# Kept out of search results until the form can actually send (set FORMSPREE_ID in build.py) #}
-<meta name="robots" content="noindex">
-{% endif %}
-{% endblock %}
 {% block page_class %}page-narrow{% endblock %}
 
 {% macro course(code, name, topics) %}
