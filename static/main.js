@@ -40,7 +40,38 @@ document.querySelectorAll(".commit[data-repo]").forEach(async (line) => {
     }
 });
 
-// 2. Language filter on the Projects page.
+// 2. Tutoring form: send to Formspree in the background and show the result on the page.
+//    Without JavaScript the form still posts to Formspree, which shows its own thank-you page.
+const tutorForm = document.querySelector("form[data-formspree][action]");
+if (tutorForm) {
+    const status = tutorForm.querySelector("[data-form-status]");
+    const button = tutorForm.querySelector("button[type=submit]");
+
+    tutorForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        button.disabled = true;
+        status.classList.remove("is-error");
+        status.textContent = "Sending...";
+        try {
+            const res = await fetch(tutorForm.action, {
+                method: "POST",
+                body: new FormData(tutorForm),
+                headers: { Accept: "application/json" },
+            });
+            if (!res.ok) throw new Error(`Formspree ${res.status}`);
+            tutorForm.reset();
+            status.textContent = "Thanks, I got your request. I'll reply by email soon.";
+        } catch {
+            // Keep what they typed so nothing is lost
+            status.classList.add("is-error");
+            status.textContent = "Sorry, that didn't send. Please try again in a minute.";
+        } finally {
+            button.disabled = false;
+        }
+    });
+}
+
+// 3. Language filter on the Projects page.
 const filters = document.querySelector("[data-filters]");
 if (filters) {
     const cards = document.querySelectorAll(".card[data-tags]");

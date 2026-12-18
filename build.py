@@ -6,6 +6,7 @@ static/ alongside it, and writes sitemap.xml.
     pip install -r requirements.txt
     python build.py
 """
+import hashlib
 import json
 import shutil
 import subprocess
@@ -18,6 +19,9 @@ SRC = ROOT / "src"
 STATIC = ROOT / "static"
 OUT = ROOT / "_site"
 SITE_URL = "https://owenfugger.ca/"
+# Tutoring form ID from formspree.io (the part after /f/ in its endpoint).
+# Empty keeps the form switched off and the page out of search results.
+FORMSPREE_ID = ""
 
 # Top-level pages: (template, output path, in sitemap)
 PAGES = [
@@ -25,7 +29,7 @@ PAGES = [
     ("about.html", "about.html", True),
     ("projects.html", "projects.html", True),
     ("resume.html", "resume.html", True),
-    ("tutoring.html", "tutoring.html", False),  # draft, noindex for now
+    ("tutoring.html", "tutoring.html", bool(FORMSPREE_ID)),  # indexed once the form works
 ]
 
 
@@ -70,10 +74,16 @@ def main():
     templates = SRC / "templates"
     data = SRC / "data" / "projects.json"
 
+    # Fingerprint CSS and JS links (styles.css?v=1a2b3c4d), so browsers fetch the new file after every change
+    version = {
+        name: hashlib.sha256((STATIC / name).read_bytes()).hexdigest()[:8]
+        for name in ("styles.css", "main.js")
+    }
+
     def render(template, path, **context):
         root = "../" * path.count("/")  # relative links work from any folder, and when opened as files
         html = env.get_template(template).render(
-            root=root, path=path, url=page_url(path), site_url=SITE_URL, projects=projects, **context
+            root=root, path=path, url=page_url(path), site_url=SITE_URL, version=version, formspree_id=FORMSPREE_ID, projects=projects, **context
         )
         target = OUT / path
         target.parent.mkdir(parents=True, exist_ok=True)

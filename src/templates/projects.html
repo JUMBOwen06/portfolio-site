@@ -22,7 +22,7 @@
     <h2>{{ heading }}</h2>
     <div class="cards">
         {% for p in projects if p.status == status %}
-        {{ card(p, root, "projects_summary") }}
+        {{ card(p, root, "projects_summary", eager=(status == "finished" and loop.index <= 2)) }}
         {% endfor %}
     </div>
 </section>

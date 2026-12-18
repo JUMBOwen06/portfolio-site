@@ -14,10 +14,11 @@
 {% endmacro %}
 
 {# One project card. summary_key lets the Projects page use a longer summary. #}
-{% macro card(p, root, summary_key="summary") %}
+{# eager: load the image straight away, for cards that are on screen when the page opens #}
+{% macro card(p, root, summary_key="summary", eager=false) %}
 <article class="card" data-tags="{{ p.tags | join(' ') }}">
     {% if p.image %}
-    <img class="card-img" src="{{ root }}{{ p.image.src }}" alt="{{ p.image.alt }}" style="object-position: {{ p.image.position }}" loading="lazy" width="960" height="384">
+    <img class="card-img" src="{{ root }}{{ p.image.src }}" alt="{{ p.image.alt }}" style="object-position: {{ p.image.position }}" loading="{{ 'eager' if eager else 'lazy' }}" decoding="async" width="960" height="384">
     {% endif %}
     <div class="card-body">
         <h3>{{ p.title }}</h3>

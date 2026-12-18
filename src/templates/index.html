@@ -42,7 +42,7 @@
     <h2>Featured projects</h2>
     <div class="cards cards-featured">
         {% for p in projects if p.featured %}
-        {{ card(p, root) }}
+        {{ card(p, root, eager=true) }}
         {% endfor %}
     </div>
     <a class="more-link" href="{{ root }}projects.html">All projects</a>

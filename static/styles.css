@@ -300,6 +300,7 @@ main { flex: 1; }
 
 .card-img {
     width: 100%;
+    background: var(--rule);  /* placeholder while the image loads */
     aspect-ratio: 5 / 2;
     object-fit: cover;
     border-bottom: 1px solid var(--rule);
@@ -583,6 +584,40 @@ figcaption {
 
 .form textarea { resize: vertical; }
 
+.form select {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    margin-top: 6px;
+    padding: 0 0.75rem;
+    border: 1px solid var(--field);
+    border-radius: var(--radius);
+    background: var(--card);
+    color: var(--ink);
+    font: inherit;
+}
+
+.form input::placeholder { color: var(--muted); }
+
+.form-status:empty { display: none; }
+.form-status { font-weight: 600; }
+.form-status.is-error { color: var(--accent); }
+
+/* Tutoring courses */
+.courses {
+    display: grid;
+    gap: 1.75rem;
+}
+
+.course h3 { margin-bottom: 0.625rem; }
+
+.course-code {
+    display: block;
+    font-size: 0.9375rem;
+    font-weight: 650;
+    color: var(--accent);
+}
+
 /* 11. Footer ---------------------------------------------- */
 .site-footer {
     display: flex;
@@ -671,6 +706,8 @@ figcaption {
     }
 
     .facts dd { margin-top: 0; }
+
+    .courses { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 
     .portrait { width: 140px; height: 140px; }
 }

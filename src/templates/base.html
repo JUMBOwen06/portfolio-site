@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="{% block description %}{% endblock %}">
     <title>{% block title %}{% endblock %}</title>
-    <link rel="stylesheet" href="{{ root }}styles.css">
+    <link rel="stylesheet" href="{{ root }}styles.css?v={{ version['styles.css'] }}">
     <link rel="icon" href="{{ root }}icons/favicon.ico" sizes="32x32">
     <link rel="icon" href="{{ root }}icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="{{ root }}icons/apple-touch-icon.png">
@@ -27,7 +27,7 @@
     {% block head %}
     <meta name="robots" content="index, follow">
     {% endblock %}
-    <script src="{{ root }}main.js" defer></script>
+    <script src="{{ root }}main.js?v={{ version['main.js'] }}" defer></script>
 </head>
 
 <body>

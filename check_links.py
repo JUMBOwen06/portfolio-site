@@ -8,8 +8,8 @@ import sys
 from pathlib import Path
 
 OUT = Path(__file__).parent / "_site"
-# href/src/poster values that aren't external (no "scheme:") and aren't just "#anchor"
-LOCAL_REF = re.compile(r'(?:href|src|poster)="(?![a-z]+:)([^"#]+)')
+# href/src/poster values that aren't external (no "scheme:"), without any #anchor or ?query
+LOCAL_REF = re.compile(r'(?:href|src|poster)="(?![a-z]+:)([^"#?]+)')
 
 
 def main():
