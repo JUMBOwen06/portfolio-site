@@ -33,7 +33,7 @@
             <div class="card-links">
                 <a class="arrow-link" href="{{ root }}projects/{{ p.slug }}.html" aria-label="View project: {{ p.title }}">View project{{ arrow() }}</a>
                 {% if p.demo %}
-                <a class="arrow-link" href="{{ p.demo }}" aria-label="Live demo: {{ p.title }}">Live demo{{ external() }}</a>
+                <a class="arrow-link" href="{{ p.demo }}" target="_blank" rel="noopener noreferrer" aria-label="Live demo: {{ p.title }} (opens in a new tab)">Live demo{{ external() }}</a>
                 {% endif %}
             </div>
         </div>

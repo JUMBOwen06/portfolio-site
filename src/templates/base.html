@@ -32,8 +32,10 @@
 
 <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="page">
+    <div class="page {% block page_class %}{% endblock %}">
         <header class="site-header">
+            {# Shown from tablet up; on phones the nav alone matches the wireframe #}
+            <a class="site-name" href="{{ root or './' }}">Owen Fugger</a>
             <nav aria-label="Main">
                 <ul class="nav-links">
                     {% for href, label in [("index.html", "Home"), ("about.html", "About"), ("projects.html", "Projects"), ("resume.html", "Resume")] %}
@@ -58,8 +60,8 @@
         <footer class="site-footer">
             <p>&copy; 2026 Owen Fugger</p>
             <ul class="footer-links">
-                <li><a href="https://github.com/JUMBOwen06">GitHub</a></li>
-                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/">LinkedIn</a></li>
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
             </ul>
         </footer>
     </div>
