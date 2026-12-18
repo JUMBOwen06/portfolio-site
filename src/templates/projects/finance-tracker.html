@@ -1,0 +1,68 @@
+{% extends "writeup.html" %}
+
+{% block meta %}
+<dt>Role</dt><dd>Pair project with Nish Patel</dd>
+<dt>When</dt><dd>February 2026</dd>
+<dt>Stack</dt><dd>C</dd>
+{% endblock %}
+
+{% block sections %}
+<section class="section">
+    <h2>Overview</h2>
+    <p class="intro-text">Users register and log in, then add and manage transactions, search and filter them, and generate reports.</p>
+    <ul class="bullets">
+        <li>User registration and login, with passwords encrypted using a Hill cipher</li>
+        <li>Add, delete, update and view transactions</li>
+        <li>Search transactions by date</li>
+        <li>Filter transactions by category or type (income or expense)</li>
+        <li>Overall report: total income, total expenses and net balance</li>
+        <li>Category breakdown report, exportable to a .txt file</li>
+    </ul>
+</section>
+
+<section class="section prose">
+    <h2>How it works</h2>
+    <h3>Storage</h3>
+    <p>Each user has their own transactions file in CSV format (id, date, category, description, amount, type). Usernames and encrypted passwords are kept in a separate users file.</p>
+    <h3>In memory</h3>
+    <p>The program never loads the whole file. It reads one line at a time and parses each line into a <code>Transaction</code> struct.</p>
+    <h3>Updating and deleting</h3>
+    <p>The file is copied line by line into a temporary file, with the target transaction changed or skipped, and the temporary file then replaces the original. IDs are assigned automatically by finding the highest existing ID.</p>
+    <h3>Encryption</h3>
+    <p>Passwords are encrypted with a Hill cipher, which splits the text into pairs of letters and multiplies each pair by a 2×2 key matrix, mod 26. At login, the entered password is encrypted the same way and compared to the stored value, so it never has to be decrypted.</p>
+    <h3>My part</h3>
+    <p>I built the Hill cipher encryption and the transaction CRUD operations.</p>
+</section>
+
+<section class="section prose">
+    <h2>Challenges</h2>
+    <h3>Agreeing on scope</h3>
+    <p>The hardest part wasn't the code: it was deciding which features to build over others. Working in a pair, we had to agree on those decisions before we started coding instead of either of us making them alone.</p>
+    <h3>Odd-length passwords</h3>
+    <p>The Hill cipher only works on pairs of letters, so a password with an odd number of characters can't be encrypted as is. I padded odd-length passwords with an extra "a" before encrypting.</p>
+    <h3>Pointing at one transaction</h3>
+    <p>Every transaction gets an automatic ID, one higher than the current highest, so updating or deleting works by entering that ID instead of searching by date, category or description.</p>
+</section>
+
+<section class="section">
+    <h2>Limitations</h2>
+    <p class="intro-text">The Hill cipher was a good way to learn matrix-based encryption, but it isn't secure enough for real passwords:</p>
+    <ul class="bullets">
+        <li>The key matrix is hard-coded in the source code, so anyone who reads the code can reverse the encryption.</li>
+        <li>Only the letters a–z are handled properly. Digits and symbols produce characters outside a–z.</li>
+        <li>Passwords are converted to lowercase first, so they aren't case sensitive.</li>
+        <li>Because of the padding, a password like "abc" encrypts the same as "abca".</li>
+        <li>Identical passwords always produce identical output.</li>
+    </ul>
+    <p class="after-list">A real app would hash passwords with a salt instead, using something like bcrypt or Argon2, so stored passwords can't be turned back into the originals.</p>
+</section>
+
+<section class="section">
+    <h2>What I learned</h2>
+    <ul class="bullets">
+        <li>Working in a pair changes the whole process: scope has to be agreed up front.</li>
+        <li>Practical C: structs, pointers, parsing CSV and file I/O, including safely rewriting a file through a temporary copy.</li>
+        <li>How a classical cipher like the Hill cipher works, and putting it into a real program.</li>
+    </ul>
+</section>
+{% endblock %}

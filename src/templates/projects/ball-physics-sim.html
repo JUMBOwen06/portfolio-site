@@ -1,0 +1,64 @@
+{% extends "writeup.html" %}
+{% from "macros.html" import stats %}
+
+{% block meta %}
+<dt>Role</dt><dd>Solo</dd>
+<dt>When</dt><dd>November 2026</dd>
+<dt>Stack</dt><dd>Python • pygame-ce</dd>
+{% endblock %}
+
+{% block sections %}
+<section class="section" id="demo">
+    <h2>Demo</h2>
+    <figure>
+        <video controls muted loop playsinline preload="none" poster="{{ root }}images/ball-physics-sim-poster.jpg" width="1596" height="882" aria-label="Dozens of coloured balls bouncing and colliding, shifting from blue to red as they speed up">
+            <source src="{{ root }}images/ball-physics-sim-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>Balls shift from blue to red as they speed up, which makes energy transfer easy to see.</figcaption>
+    </figure>
+    {{ stats(project.stats) }}
+</section>
+
+<section class="section prose">
+    <h2>Overview</h2>
+    <p>Click and drag to throw a ball like a slingshot. Mass comes from size, so bigger balls hit harder and get pushed around less. Press S to add 100 balls, or G to switch between brute force and a spatial grid while it runs.</p>
+</section>
+
+<section class="section prose">
+    <h2>How it works</h2>
+    <h3>Collisions</h3>
+    <p>When two balls overlap, the sim finds the collision normal between their centres and pushes them apart. If they're moving towards each other, it applies an equal and opposite impulse scaled by their masses. This conserves momentum and works at any angle.</p>
+    <h3>Spatial grid</h3>
+    <p>Checking every pair is O(n²): 300 balls means 44,850 checks every frame. The grid splits the screen into cells, and each ball is only checked against its own cell and the 8 around it.</p>
+</section>
+
+<section class="section">
+    <h2>Benchmarks</h2>
+    <table class="table">
+        <thead><tr><th scope="col">Balls</th><th scope="col" class="num">Brute force</th><th scope="col" class="num">Spatial grid</th></tr></thead>
+        <tbody>
+            {% for balls, brute, grid in [("100", "60", "60"), ("300", "58", "60"), ("600", "20", "60")] %}
+            <tr><th scope="row">{{ balls }}</th><td class="num">{{ brute }} FPS</td><td class="num strong">{{ grid }} FPS</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <p class="note">Measured on an Intel Core 7 150U with a 60 FPS target.</p>
+</section>
+
+<section class="section prose">
+    <h2>Challenges</h2>
+    <h3>Collisions broke at an angle</h3>
+    <p>The first version only swapped x-velocities, so it failed when balls hit vertically or stacked. Rewriting it as 2D impulses along the collision normal fixed it.</p>
+    <h3>Input kept dropping</h3>
+    <p><code>pygame.event.get()</code> was being called twice per frame, and the second call got an empty queue.</p>
+</section>
+
+<section class="section">
+    <h2>What I learned</h2>
+    <ul class="bullets">
+        <li>Turning a 1D collision formula into 2D vector-based impulse physics.</li>
+        <li>Why position correction and velocity response need to be handled separately.</li>
+        <li>Measuring an O(n²) bottleneck and fixing it with spatial partitioning.</li>
+    </ul>
+</section>
+{% endblock %}

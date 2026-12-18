@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}Tutoring | Owen Fugger{% endblock %}
+{% block description %}Tutoring for Dalhousie computer science students in CSCI 1120 Computer Systems and CSCI 1170 Web Design and Development. $30 an hour, online or on campus.{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
+
+{% macro course(code, name, topics) %}
+<article class="course">
+    <h3><span class="course-code">{{ code }}</span> {{ name }}</h3>
+    <ul class="bullets">
+        {% for t in topics %}<li>{{ t }}</li>{% endfor %}
+    </ul>
+</article>
+{% endmacro %}
+
+{% block content %}
+<section class="hero">
+    <h1>Tutoring</h1>
+    <p class="lede">Stuck on a computer science course? I can help you work through it.</p>
+    <p class="sub">CSCI 1120 and CSCI 1170 at Dalhousie, $30 an hour</p>
+    <div class="buttons buttons-single">
+        <a class="btn btn-tutor" href="#ask"><img src="{{ root }}icons/logos/tutoring.svg" alt="" width="18" height="18">Ask about tutoring</a>
+    </div>
+    <p class="note disclaimer">This is an independent tutoring service and is not affiliated with, endorsed by, or operated by Dalhousie University.</p>
+</section>
+
+<section class="section prose">
+    <h2>How I can help</h2>
+    <p>I'm a computer science student at Dalhousie University, offering tutoring for students who want to strengthen their understanding of course material, improve their problem solving, and prepare for assignments, midterms and final exams.</p>
+    <p>Sessions are tailored to what you need, with practical examples and step-by-step explanations. The goal is for you to really understand the material, not just memorize answers.</p>
+</section>
+
+<section class="section">
+    <h2>Courses</h2>
+    <div class="courses">
+        {{ course("CSCI 1120", "Computer Systems", [
+            "Binary, decimal and hexadecimal conversions",
+            "Bitwise operations and two's complement",
+            "IEEE 754 floating-point representation",
+            "Logic gates and Boolean algebra",
+            "Assembly programming",
+            "Computer architecture, registers and memory",
+        ]) }}
+        {{ course("CSCI 1170", "Web Design and Development", [
+            "HTML structure and semantics",
+            "CSS styling, layouts and responsive design",
+            "JavaScript fundamentals",
+            "Building and debugging websites",
+        ]) }}
+    </div>
+</section>
+
+<section class="section">
+    <h2>How it works</h2>
+    <dl class="facts">
+        <div><dt>Rate</dt><dd>$30 per hour</dd></div>
+        <div><dt>Where</dt><dd>Online, or in person on campus at Dalhousie</dd></div>
+        <div><dt>When</dt><dd>Tell me when you're free and we'll find a time</dd></div>
+        <div><dt>Assignments</dt><dd>I can explain the ideas and help you debug. I won't do graded work for you.</dd></div>
+    </dl>
+</section>
+
+<section class="section" id="ask">
+    <h2>Ask about tutoring</h2>
+    {% if formspree_id %}
+    <p class="intro-text">Tell me your course, when you're free, and what you'd like help with. I'll be in touch to set up a session.</p>
+    {# Sent by Formspree, which emails it to me. main.js sends it in the background and shows the reply here. #}
+    <form class="form" data-formspree {% if formspree_id %}action="https://formspree.io/f/{{ formspree_id }}" method="POST"{% endif %}>
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Course
+            <select name="course" required>
+                <option value="">Choose a course</option>
+                <option>CSCI 1120 – Computer Systems</option>
+                <option>CSCI 1170 – Web Design and Development</option>
+                <option>Something else</option>
+            </select>
+        </label>
+        <label>When are you free?<input type="text" name="availability" placeholder="For example, weekday evenings or Saturday mornings" required></label>
+        <label>What would you like help with?<textarea name="topics" rows="5" required></textarea></label>
+        <input type="hidden" name="_subject" value="Tutoring request from owenfugger.ca">
+        {# Spam trap: hidden from people, bots fill it in and Formspree drops the message #}
+        <input type="text" name="_gotcha" style="display: none" tabindex="-1" autocomplete="off">
+        {% if formspree_id %}
+        <button class="btn btn-tutor" type="submit">Send request</button>
+        {% else %}
+        <button class="btn btn-tutor" type="submit" disabled>Send request (not connected yet)</button>
+        {% endif %}
+        <p class="form-status" role="status" data-form-status></p>
+        <p class="note">I only use your details to reply to you.</p>
+    </form>
+    {% else %}
+    {# Form hidden until FORMSPREE_ID is set in build.py #}
+    <p class="intro-text">Message me on LinkedIn with your course, when you're free, and what you'd like help with. I'll get back to you to set up a session.</p>
+    <div class="buttons buttons-single">
+        <a class="btn btn-linkedin" href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer"><img src="{{ root }}icons/logos/linkedin.svg" alt="" width="18" height="18">Message me on LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}

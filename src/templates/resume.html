@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Resume | Owen Fugger{% endblock %}
+{% block description %}Resume of Owen Fugger, computer science student at Dalhousie University with three IT co-op placements.{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
+
+{% macro entry(title, dates, sub, bullets=[], text="") %}
+<article>
+    <div class="entry-head"><h3>{{ title }}</h3><span class="entry-date">{{ dates }}</span></div>
+    <p class="meta">{{ sub }}</p>
+    {% if bullets %}
+    <ul class="bullets">
+        {% for b in bullets %}<li>{{ b }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+    {% if text %}<p class="entry-text">{{ text }}</p>{% endif %}
+</article>
+{% endmacro %}
+
+{% block content %}
+<section class="hero">
+    <h1>Resume</h1>
+    <p class="lede">Looking for a co-op or internship.</p>
+    <div class="buttons buttons-single">
+        <a class="btn" href="{{ root }}resume.pdf" target="_blank" rel="noopener"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg>Download PDF<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+</section>
+
+<section class="section">
+    <h2>Education</h2>
+    <div class="entries">
+        {{ entry("Dalhousie University", "Sep 2026 – present", "Bachelor of Computer Science, Halifax, NS") }}
+        {{ entry("Acadia University", "Sep 2024 – Mar 2026", "Bachelor of Computer Science, Wolfville, NS") }}
+    </div>
+</section>
+
+<section class="section">
+    <h2>Experience</h2>
+    <div class="entries">
+        {{ entry("Michelin", "May 2025 – Jan 2027", "Summer student production operator", [
+            "Operated and monitored production equipment, identifying operational abnormalities.",
+            "Helped troubleshoot equipment issues and implement corrective actions.",
+            "Performed quality inspections and handled production materials.",
+            "Followed production procedures and schedules in a safety-focused environment.",
+        ]) }}
+        {{ entry("HubHacks 2026", "Nov 2026", "Team lead, Team Fivefold", [
+            "Built Black History Hub with my team, a search platform covering 43 records from 22 institutions.",
+            "Delivered a working prototype with a FastAPI and SQLite backend, full-text search, filters and an anonymous usage dashboard.",
+            "Led accessibility and responsive design, checking colour contrast and testing layouts on mobile and desktop.",
+        ]) }}
+        {{ entry("Walmart", "Oct 2025 – Mar 2026", "Stock unloader", [
+            "Unloaded freezer, dairy, pantry and toy freight trucks with pallet jacks, sorting items into department pallets.",
+            "Stocked organized pallets on the sales floor and stored extra inventory.",
+            "Operated a cardboard baler and completed safety sweep logs.",
+        ]) }}
+        {{ entry("Nova Scotia Health", "Oct 2023 – Jan 2024", "IT co-op student, high school", [
+            "Deployed and replaced workstations.",
+            "Helped resolve network-related issues.",
+            "Supported inventory management and equipment moves.",
+        ]) }}
+        {{ entry("14 Wing Greenwood", "Sep – Dec 2023", "IT co-op student, high school", [
+            "Gained IT experience in a large organization with enterprise-scale systems.",
+            "Worked within established procedures and security requirements.",
+        ]) }}
+        {{ entry("AVRCE", "Sep 2022 – May 2024", "IT co-op student, high school", [
+            "Helped IT staff diagnose and resolve technical issues across multiple schools.",
+            "Installed and maintained printers, projectors and SMART Boards.",
+            "Supported end users and helped improve how technology was used in classrooms.",
+            "Diagnosed and repaired different models of Chromebooks.",
+        ]) }}
+    </div>
+</section>
+
+<section class="section">
+    <h2>Projects</h2>
+    <div class="entries">
+        {{ entry("Ball Physics Sim", "Nov 2026", "Python • pygame", text="2D physics with impulse-based collisions. A spatial grid raised 600-ball performance from 20 to 60 FPS.") }}
+        {{ entry("Contrast Ratio Checker", "Nov – Dec 2026", "JavaScript • HTML • CSS", text="Calculates the WCAG contrast ratio between two hex colours. Used to check this site.") }}
+        {{ entry("Rubik's Cube Solver", "Aug 2026 – present", "C • OpenGL • GLFW", text="In progress. Cube logic is kept separate from rendering, so it can be built and tested without a window.") }}
+        {{ entry("Personal Finance Tracker", "Feb 2026", "C", text="Command-line finance tracker with file-based storage and user logins.") }}
+    </div>
+    <a class="more-link" href="{{ root }}projects.html">All projects</a>
+</section>
+
+<section class="section">
+    <h2>Skills</h2>
+    <dl class="facts">
+        <div><dt>Languages</dt><dd>Python, C, JavaScript, Java, HTML, CSS</dd></div>
+        <div><dt>Tools</dt><dd>Git, GitHub, Linux (Ubuntu), pygame, OpenGL, Make</dd></div>
+        <div><dt>Concepts</dt><dd>Object-oriented programming, data structures, memory management in C, web accessibility (WCAG AA)</dd></div>
+        <div><dt>Spoken</dt><dd>English, French (intermediate)</dd></div>
+    </dl>
+</section>
+
+<section class="section">
+    <h2>Certifications</h2>
+    <dl class="facts">
+        <div><dt>Lockout/Tagout</dt><dd>June 2025</dd></div>
+        <div><dt>WHMIS</dt><dd>June 2025</dd></div>
+    </dl>
+</section>
+{% endblock %}

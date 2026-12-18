@@ -1,0 +1,48 @@
+{#
+    Layout for project write-ups. Each write-up in projects/ extends this and fills:
+      meta       <dt>/<dd> rows: Role, When, Stack
+      content    sections: Demo, Overview, How it works, Challenges, What I learned
+    Title, summary, links and the next project come from src/data/projects.json.
+#}
+{% extends "base.html" %}
+{% from "macros.html" import stats %}
+
+{% block title %}{{ project.title }} | Owen Fugger{% endblock %}
+{% block description %}{{ project.description }}{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
+{% block main_class %}writeup{% endblock %}
+
+{# Share the project's own screenshot when it has one, as a large preview #}
+{% block og_image %}
+{% if project.image %}
+<meta property="og:image" content="{{ site_url }}{{ project.image.src }}">
+<meta property="og:image:alt" content="{{ project.image.alt }}">
+<meta name="twitter:card" content="summary_large_image">
+{% else %}
+{{ super() }}
+{% endif %}
+{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <a class="back-link" href="{{ root }}projects.html">All projects</a>
+    <h1>{{ project.title }}</h1>
+    <p class="lede">{{ project.summary }}</p>
+    <dl class="project-meta">
+        {% block meta %}{% endblock %}
+    </dl>
+    <div class="buttons">
+        {% if project.demo %}
+        <a class="btn" href="{{ project.demo }}" target="_blank" rel="noopener noreferrer">Live demo<span class="sr-only"> (opens in a new tab)</span></a>
+        {% endif %}
+        <a class="btn btn-github" href="https://github.com/{{ project.repo }}" target="_blank" rel="noopener noreferrer"><img src="{{ root }}icons/logos/github.svg" alt="" width="18" height="18">Source<span class="sr-only"> (opens in a new tab)</span></a>
+    </div>
+</section>
+
+{% block sections %}{% endblock %}
+
+<nav class="section next-project" aria-label="More projects">
+    <p class="meta">Next project</p>
+    <a href="{{ root }}projects/{{ next_project.slug }}.html">{{ next_project.title }}</a>
+</nav>
+{% endblock %}

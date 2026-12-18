@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% from "macros.html" import card %}
+
+{% block title %}Projects | Owen Fugger{% endblock %}
+{% block description %}Projects by Owen Fugger, including Black History Hub, physics simulations in Python, a support ticket system in Java and a Rubik's Cube solver in C.{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Projects</h1>
+    <p class="lede">Things I've built, on my own and with teams.</p>
+    {# Shown by main.js; without JavaScript every project is listed #}
+    <div class="filters" role="group" aria-label="Filter projects by language" data-filters hidden>
+        {% for tag, name in [("all", "All"), ("python", "Python"), ("c", "C"), ("java", "Java"), ("web", "Web")] %}
+        <button type="button" data-tag="{{ tag }}" aria-pressed="{{ 'true' if tag == 'all' else 'false' }}">{{ name }}</button>
+        {% endfor %}
+    </div>
+    <p class="filter-count" role="status" data-filter-count>{{ projects | length }} projects</p>
+</section>
+
+{% for status, heading in [("finished", "Finished"), ("progress", "In progress")] %}
+<section class="section" data-group>
+    <h2>{{ heading }}</h2>
+    <div class="cards">
+        {% for p in projects if p.status == status %}
+        {{ card(p, root, "projects_summary", eager=(status == "finished" and loop.index <= 2)) }}
+        {% endfor %}
+    </div>
+</section>
+{% endfor %}
+{% endblock %}

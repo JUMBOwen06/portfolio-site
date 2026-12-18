@@ -1,0 +1,53 @@
+{% extends "writeup.html" %}
+{% from "macros.html" import stats %}
+
+{% block meta %}
+<dt>Role</dt><dd>Pair project with Quinn Jordan</dd>
+<dt>When</dt><dd>COMP 2663 at Acadia, improved December 2026</dd>
+<dt>Stack</dt><dd>Java</dd>
+{% endblock %}
+
+{% block sections %}
+<section class="section" id="demo">
+    <h2>Demo</h2>
+    <figure>
+        <img src="{{ root }}images/it-support-ticket.png" width="805" height="366" loading="lazy" alt="The Online Support System main menu in a terminal">
+        <figcaption>The main menu, redrawn on a clear screen under a banner.</figcaption>
+    </figure>
+    {{ stats(project.stats) }}
+</section>
+
+<section class="section prose">
+    <h2>Overview</h2>
+    <p>A terminal-based IT support ticket system. Users submit tickets and check their status; support agents log in to view, respond to and close them. Tickets are sorted into categories (hardware, software, network, account and access) and saved between runs.</p>
+    <p>It started as a two-person project for Software Engineering 1 at Acadia. After the course I went back and fixed the limits of the version we submitted: a hardcoded password, an unsafe save format, guessable ticket lookups, no categories and no tests.</p>
+</section>
+
+<section class="section prose">
+    <h2>How it works</h2>
+    <h3>One place for every change</h3>
+    <p><code>TicketManager</code> creates, finds, updates and saves tickets. The methods that change a ticket are package-private, so the only way to change one is through the manager, which saves after every change. The compiler enforces that rule instead of it being a convention.</p>
+    <h3>Crash-safe saves</h3>
+    <p>Tickets are saved as plain key=value text. Each save is written to a temporary file and then swapped in, so a crash can't leave a half-written file. An unreadable file is moved aside instead of being overwritten.</p>
+    <h3>A clearer terminal</h3>
+    <p>Menus are redrawn on a cleared screen, ticket lists are aligned tables, and statuses are colour-coded. Colours turn off when output is piped or <code>NO_COLOR</code> is set.</p>
+</section>
+
+<section class="section prose">
+    <h2>Challenges</h2>
+    <h3>A failed load could wipe every ticket</h3>
+    <p>The constructor loaded the tickets and then saved. If the file couldn't be read, it saved an empty list over it, so a recoverable read error became permanent data loss. Loading now only reads, and saves use the temp-file-then-rename pattern that databases and editors use.</p>
+    <h3>Three security gaps</h3>
+    <p>The agent password was in the source code, a ticket ID alone was enough to read someone's ticket, and Java deserialization could run code hidden in a crafted file. The password now comes from an environment variable and is compared in constant time, lookups need the ticket ID and the email it was submitted with, and tickets are saved as plain text instead of serialized objects.</p>
+</section>
+
+<section class="section">
+    <h2>What I learned</h2>
+    <ul class="bullets">
+        <li>Loading should only read: a side effect in a constructor can turn a small error into data loss.</li>
+        <li>Secrets don't belong in source code, and an ID you can guess is not proof of ownership.</li>
+        <li>Using access modifiers so the compiler enforces a class's rules.</li>
+        <li>Writing tests that run in their own temporary folders, so every change can be checked without clicking through menus.</li>
+    </ul>
+</section>
+{% endblock %}

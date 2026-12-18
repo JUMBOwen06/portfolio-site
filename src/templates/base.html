@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block description %}{% endblock %}">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ root }}styles.css?v={{ version['styles.css'] }}">
+    <link rel="icon" href="{{ root }}icons/favicon.ico" sizes="32x32">
+    <link rel="icon" href="{{ root }}icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ root }}icons/apple-touch-icon.png">
+    <link rel="canonical" href="{{ url }}">
+    <meta name="theme-color" content="#F6F4EF">
+
+    <!-- Open Graph: the preview card when a page is shared (LinkedIn, Discord, iMessage...). URLs must be absolute. -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Owen Fugger">
+    <meta property="og:locale" content="en_CA">
+    <meta property="og:title" content="{{ self.title() }}">
+    <meta property="og:description" content="{{ self.description() }}">
+    <meta property="og:url" content="{{ url }}">
+    {% block og_image %}
+    <meta property="og:image" content="{{ site_url }}images/CloseUp.jpg">
+    <meta property="og:image:alt" content="Owen Fugger">
+    <meta name="twitter:card" content="summary">
+    {% endblock %}
+    {% block head %}
+    <meta name="robots" content="index, follow">
+    {% endblock %}
+    <script src="{{ root }}main.js?v={{ version['main.js'] }}" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page {% block page_class %}{% endblock %}">
+        <header class="site-header">
+            {# Shown from tablet up; on phones the nav alone matches the wireframe #}
+            <a class="site-name" href="{{ root or './' }}">Owen Fugger</a>
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                    {% for href, label in [("index.html", "Home"), ("about.html", "About"), ("projects.html", "Projects"), ("resume.html", "Resume")] %}
+                    {# Home links to the folder, not index.html, so it matches the canonical URL "/" #}
+                    {% set link = (root or "./") if href == "index.html" else root ~ href %}
+                    {% if path == href %}
+                    <li><a href="{{ link }}" aria-current="page">{{ label }}</a></li>
+                    {% elif href == "projects.html" and path.startswith("projects/") %}
+                    <li><a href="{{ link }}" aria-current="true">{{ label }}</a></li>
+                    {% else %}
+                    <li><a href="{{ link }}">{{ label }}</a></li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main" class="{% block main_class %}{% endblock %}">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06" target="_blank" rel="noopener noreferrer">GitHub<span class="sr-only"> (opens in a new tab)</span></a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+</html>
