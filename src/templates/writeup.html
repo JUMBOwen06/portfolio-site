@@ -11,6 +11,17 @@
 {% block description %}{{ project.description }}{% endblock %}
 {% block main_class %}narrow writeup{% endblock %}
 
+{# Share the project's own screenshot when it has one, as a large preview #}
+{% block og_image %}
+{% if project.image %}
+<meta property="og:image" content="{{ site_url }}{{ project.image.src }}">
+<meta property="og:image:alt" content="{{ project.image.alt }}">
+<meta name="twitter:card" content="summary_large_image">
+{% else %}
+{{ super() }}
+{% endif %}
+{% endblock %}
+
 {% block content %}
 <section class="hero">
     <a class="back-link" href="{{ root }}projects.html">All projects</a>

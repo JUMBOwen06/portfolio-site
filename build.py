@@ -73,7 +73,7 @@ def main():
     def render(template, path, **context):
         root = "../" * path.count("/")  # relative links work from any folder, and when opened as files
         html = env.get_template(template).render(
-            root=root, path=path, url=page_url(path), projects=projects, **context
+            root=root, path=path, url=page_url(path), site_url=SITE_URL, projects=projects, **context
         )
         target = OUT / path
         target.parent.mkdir(parents=True, exist_ok=True)

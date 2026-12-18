@@ -411,7 +411,6 @@ main { flex: 1; }
 .tile-c      { background: #A8B9CC; color: #000000; }
 .tile-html   { background: #E34F26; color: #000000; }
 .tile-css    { background: #1572B6; color: #FFFFFF; }
-.tile-git    { background: #F05032; color: #000000; }
 .tile-github { background: #181717; color: #FFFFFF; }
 
 /* 8. Lists and definition lists --------------------------- */
@@ -601,7 +600,7 @@ figcaption {
 
     .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 
-    .tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 
     /* Label and value side by side */
     .facts > div {
