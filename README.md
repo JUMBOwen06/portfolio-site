@@ -6,9 +6,21 @@ It covers who I am, the projects I've worked on, and my resume. I'm a third-year
 
 ## Built with
 
-- HTML
-- CSS
+- HTML, CSS and a little JavaScript, designed mobile first
+- A small Python site generator (`build.py`) using Jinja2 templates and JSON data
 - Hosted on GitHub Pages with a custom domain
+
+## Building
+
+```
+pip install -r requirements.txt
+python build.py
+python -m http.server 8000 --directory _site
+```
+
+The built site goes to `_site/` (not committed). `python check_links.py` checks it for broken links.
+
+On every push, GitHub Actions ([deploy.yml](.github/workflows/deploy.yml)) builds and checks the site, and pushes to `main` publish it to GitHub Pages.
 
 ## Accessibility
 
@@ -23,17 +35,13 @@ Accessibility is a main focus of this site. It aims for WCAG AA:
 ## Structure
 
 ```
-index.html       Home page
-about.html       About me
-projects.html    List of projects
-resume.html      Resume
-styles.css       Site-wide styles
-projects/        Individual project write-ups (Black History Hub, Ball Physics Sim,
-                 Rubik's Cube Solver, ...)
-images/          Photos and demo videos
-CNAME            Custom domain for GitHub Pages
-
+build.py                Renders the templates into _site/ and writes sitemap.xml
+src/data/projects.json  Every project's title, summary, links, stats and card image
+src/templates/          Page templates (base.html is the shared layout)
+src/templates/projects/ One write-up per project, extending writeup.html
+static/                 Copied as-is: styles.css, main.js, images, icons, resume.pdf, CNAME
 ```
+
 ## Contact
 
 - GitHub: [JUMBOwen06](https://github.com/JUMBOwen06)

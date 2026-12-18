@@ -1,0 +1,36 @@
+{#
+    Layout for project write-ups. Each write-up in projects/ extends this and fills:
+      meta       <dt>/<dd> rows: Role, When, Stack
+      content    sections: Demo, Overview, How it works, Challenges, What I learned
+    Title, summary, links and the next project come from src/data/projects.json.
+#}
+{% extends "base.html" %}
+{% from "macros.html" import stats %}
+
+{% block title %}{{ project.title }} | Owen Fugger{% endblock %}
+{% block description %}{{ project.description }}{% endblock %}
+{% block main_class %}narrow writeup{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <a class="back-link" href="{{ root }}projects.html">All projects</a>
+    <h1>{{ project.title }}</h1>
+    <p class="lede">{{ project.summary }}</p>
+    <dl class="project-meta">
+        {% block meta %}{% endblock %}
+    </dl>
+    <div class="buttons">
+        {% if project.demo %}
+        <a class="btn" href="{{ project.demo }}">Live demo</a>
+        {% endif %}
+        <a class="btn btn-github" href="https://github.com/{{ project.repo }}"><img src="{{ root }}icons/logos/github.svg" alt="" width="18" height="18">Source</a>
+    </div>
+</section>
+
+{% block sections %}{% endblock %}
+
+<nav class="section next-project" aria-label="More projects">
+    <p class="meta">Next project</p>
+    <a href="{{ root }}projects/{{ next_project.slug }}.html">{{ next_project.title }}</a>
+</nav>
+{% endblock %}

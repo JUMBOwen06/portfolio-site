@@ -1,0 +1,67 @@
+{% extends "writeup.html" %}
+{% from "macros.html" import stats %}
+
+{% block meta %}
+<dt>Event</dt><dd>HubHacks 2026</dd>
+<dt>Role</dt><dd>Team lead, accessibility and responsive design</dd>
+<dt>When</dt><dd>November 2026</dd>
+<dt>Stack</dt><dd>Python • FastAPI • SQLite • HTML • CSS • JavaScript • Figma</dd>
+{% endblock %}
+
+{% block sections %}
+<section class="section" id="demo">
+    <h2>Demo</h2>
+    <figure>
+        <video controls muted loop playsinline preload="none" poster="{{ root }}images/bhh-card.jpg" width="1280" height="678" aria-label="Scrolling through each page of Black History Hub">
+            <source src="{{ root }}images/bhhDEMO.mp4" type="video/mp4">
+        </video>
+        <figcaption>Scrolling through each page and the information it shows.</figcaption>
+    </figure>
+    {{ stats(project.stats) }}
+</section>
+
+<section class="section prose">
+    <h2>Overview</h2>
+    <p>A proof of concept built for the Black Cultural Centre for Nova Scotia at HubHacks 2026. It lets people search descriptions of records from 22 institutions in one place, then sends them to the institution that holds the original. It doesn't host, copy or replace any collection.</p>
+    <p>The working prototype covers 43 manually verified records, with search, filters, record pages, an institutions page and an anonymous impact page.</p>
+    <figure>
+        <img src="{{ root }}images/hh26groupphoto.jpg" alt="Our five-person team and our mentor at HubHacks 2026" loading="lazy" width="1280" height="960">
+        <figcaption>Our team and mentor at HubHacks 2026: Iram, Om, Jay, Nish, Julio and me.</figcaption>
+    </figure>
+</section>
+
+<section class="section prose">
+    <h2>Problem</h2>
+    <p>Records of Black history in Canada are spread across museums, archives, libraries, universities, governments and community organizations, each with its own catalogue. Finding everything about one person, place or community means searching dozens of sites.</p>
+</section>
+
+<section class="section prose">
+    <h2>How it works</h2>
+    <h3>Backend</h3>
+    <p>FastAPI and SQLite, using FTS5 full-text search when it's available. The database is rebuilt from a JSON dataset every time the server starts, so the JSON is the single source of truth.</p>
+    <h3>Search</h3>
+    <p>Ignores capitals and accents, understands related and historical terms, suggests spellings when nothing matches, and explains why each result matched. Every query and filter lives in the URL, so searches can be shared.</p>
+    <h3>Frontend</h3>
+    <p>Plain HTML, CSS and JavaScript with no build step. If the API can't be reached, it falls back to a basic in-browser search of the bundled data. Tested with pytest.</p>
+</section>
+
+<section class="section">
+    <h2>Accuracy and privacy</h2>
+    <ul class="bullets">
+        <li>Every record separates the institution that <em>described</em> it from the one that <em>holds</em> the original, because they're often different.</li>
+        <li>Every record shows its provenance: verification status, when it was last checked, and who added it. Fields that can't be verified are left empty rather than guessed.</li>
+        <li>The impact page counts visits and searches without storing IP addresses, cookies or locations.</li>
+        <li>Accessible: skip link, keyboard-friendly menu, descriptive alt text, and a carousel that respects reduced-motion settings.</li>
+    </ul>
+</section>
+
+<section class="section prose">
+    <h2>My part</h2>
+    <p>I led the team and handled accessibility and responsive design. I checked colour contrast and made sure the pages worked on both mobile and desktop.</p>
+</section>
+
+<section class="section prose">
+    <h2>What I learned</h2>
+    <p>On a team of five, planning the data schema before writing any code made development much simpler. Everyone built against the same structure, and when something needed to change, we updated the schema and used it as the reference.</p>
+</section>
+{% endblock %}

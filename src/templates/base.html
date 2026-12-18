@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{% block description %}{% endblock %}">
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ root }}styles.css">
+    <link rel="icon" href="{{ root }}icons/favicon.ico" sizes="32x32">
+    <link rel="icon" href="{{ root }}icons/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="{{ root }}icons/apple-touch-icon.png">
+    <link rel="canonical" href="{{ url }}">
+    <meta name="theme-color" content="#F6F4EF">
+    {% block head %}
+    <meta name="robots" content="index, follow">
+    {% endblock %}
+    <script src="{{ root }}main.js" defer></script>
+</head>
+
+<body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+        <header class="site-header">
+            <nav aria-label="Main">
+                <ul class="nav-links">
+                    {% for href, label in [("index.html", "Home"), ("about.html", "About"), ("projects.html", "Projects"), ("resume.html", "Resume")] %}
+                    {% if path == href %}
+                    <li><a href="{{ root }}{{ href }}" aria-current="page">{{ label }}</a></li>
+                    {% elif href == "projects.html" and path.startswith("projects/") %}
+                    <li><a href="{{ root }}{{ href }}" aria-current="true">{{ label }}</a></li>
+                    {% else %}
+                    <li><a href="{{ root }}{{ href }}">{{ label }}</a></li>
+                    {% endif %}
+                    {% endfor %}
+                </ul>
+            </nav>
+        </header>
+
+        <main id="main" class="{% block main_class %}{% endblock %}">
+            {% block content %}{% endblock %}
+        </main>
+
+        <footer class="site-footer">
+            <p>&copy; 2026 Owen Fugger</p>
+            <ul class="footer-links">
+                <li><a href="https://github.com/JUMBOwen06">GitHub</a></li>
+                <li><a href="https://www.linkedin.com/in/owen-fugger-933001389/">LinkedIn</a></li>
+            </ul>
+        </footer>
+    </div>
+</body>
+</html>

@@ -1,0 +1,92 @@
+"""Build the site into _site/.
+
+Renders every page in src/templates with the data in src/data, copies
+static/ alongside it, and writes sitemap.xml.
+
+    pip install -r requirements.txt
+    python build.py
+"""
+import json
+import shutil
+from datetime import date
+from pathlib import Path
+
+from jinja2 import Environment, FileSystemLoader, StrictUndefined
+
+ROOT = Path(__file__).parent
+SRC = ROOT / "src"
+STATIC = ROOT / "static"
+OUT = ROOT / "_site"
+SITE_URL = "https://owenfugger.ca/"
+
+# Top-level pages: (template, output path, in sitemap)
+PAGES = [
+    ("index.html", "index.html", True),
+    ("about.html", "about.html", True),
+    ("projects.html", "projects.html", True),
+    ("resume.html", "resume.html", True),
+    ("tutoring.html", "tutoring.html", False),  # draft, noindex for now
+]
+
+
+def load_json(name):
+    return json.loads((SRC / "data" / name).read_text(encoding="utf-8"))
+
+
+def page_url(path):
+    return SITE_URL + ("" if path == "index.html" else path)
+
+
+def main():
+    projects = load_json("projects.json")
+    env = Environment(
+        loader=FileSystemLoader(SRC / "templates"),
+        undefined=StrictUndefined,  # a typo in a template fails the build instead of rendering blank
+        autoescape=True,
+        trim_blocks=True,
+        lstrip_blocks=True,
+    )
+
+    # ignore_errors: Windows can lock an emptied folder while a local server is running
+    shutil.rmtree(OUT, ignore_errors=True)
+    shutil.copytree(STATIC, OUT, dirs_exist_ok=True)
+
+    sitemap = []
+
+    def render(template, path, **context):
+        root = "../" * path.count("/")  # relative links work from any folder, and when opened as files
+        html = env.get_template(template).render(
+            root=root, path=path, url=page_url(path), projects=projects, **context
+        )
+        target = OUT / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(html, encoding="utf-8")
+
+    for template, path, indexed in PAGES:
+        render(template, path)
+        if indexed:
+            sitemap.append(page_url(path))
+
+    for i, project in enumerate(projects):
+        if project["image"]:
+            assert (STATIC / project["image"]["src"]).exists(), f"missing image for {project['slug']}"
+        path = f"projects/{project['slug']}.html"
+        next_project = projects[(i + 1) % len(projects)]
+        render(path, path, project=project, next_project=next_project)
+        sitemap.append(page_url(path))
+
+    sitemap.append(SITE_URL + "resume.pdf")
+    today = date.today().isoformat()
+    urls = "\n".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for u in sitemap)
+    (OUT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n</urlset>\n",
+        encoding="utf-8",
+    )
+
+    print(f"Built {len(PAGES) + len(projects)} pages into {OUT.name}/")
+
+
+if __name__ == "__main__":
+    main()

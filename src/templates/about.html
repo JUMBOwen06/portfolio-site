@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% from "macros.html" import arrow %}
+
+{% block title %}About Me | Owen Fugger{% endblock %}
+{% block description %}About Owen Fugger: third-year computer science student at Dalhousie University working in Python and C, exploring cybersecurity.{% endblock %}
+{% block main_class %}narrow{% endblock %}
+
+{% block content %}
+<section class="hero hero-split">
+    <div>
+        <h1>About me</h1>
+        <p class="sub">Third-year computer science student at Dalhousie</p>
+    </div>
+    <img class="portrait" src="{{ root }}images/CloseUp.jpg" alt="Owen Fugger" width="100" height="100">
+</section>
+
+<section class="section prose">
+    <h2>Why CS</h2>
+    <p>I've always loved taking devices and systems apart to see how they work, then trying to put them back together. One of my favourite memories with my dad is trying to take apart a digital camera and getting shocked over and over while we poked around inside.</p>
+    <p>That curiosity is what drew me to computer science. Cybersecurity interests me in particular because I like problem solving, and I enjoy preventing problems by paying attention and watching for what could go wrong.</p>
+</section>
+
+<section class="section prose">
+    <h2>Education</h2>
+    <p>I'm in the third year of a computer science degree at Dalhousie University, after completing my first two years at Acadia University. This winter's courses push me further into systems programming, databases and the theory behind computation.</p>
+</section>
+
+<section class="section prose">
+    <h2>Skills</h2>
+    <p>I'm most comfortable in Python, which I use for most of my projects, and I'm at an intermediate level in C, working with pointers, heap memory and linked lists. I also did three IT co-op placements in high school, supporting real users and hardware. The full list is on my <a href="{{ root }}resume.html">resume</a>.</p>
+</section>
+
+<section class="section">
+    <h2>Learning</h2>
+    <dl class="facts">
+        <div><dt>Theory of computation</dt><dd>Automata, Turing machines and NP-completeness</dd></div>
+        <div><dt>Systems programming</dt><dd>Assembly, low-level C and memory hierarchies</dd></div>
+        <div><dt>Databases and SQL</dt><dd>From entity-relationship modelling to transactions</dd></div>
+        <div><dt>Intro physics</dt><dd>Waves, optics, and electricity and magnetism</dd></div>
+        <div><dt>Hardware prototyping</dt><dd>Circuits, servos, and 3D-printed enclosures for IoT and robotics projects</dd></div>
+    </dl>
+</section>
+
+<section class="section">
+    <h2>Proud of</h2>
+    <article class="card">
+        <div class="card-body">
+            <h3>Personal Finance Tracker</h3>
+            <p class="meta">C • Pair project with Nish Patel</p>
+            <p class="card-summary">It taught me that working in a pair changes the whole process. The hardest part wasn't the code, it was deciding which features to build over others. You have to agree on those decisions before you start coding instead of just making them yourself.</p>
+            <div class="card-links">
+                <a class="arrow-link" href="{{ root }}projects/finance-tracker.html" aria-label="View project: Personal Finance Tracker">View project{{ arrow() }}</a>
+            </div>
+        </div>
+    </article>
+</section>
+
+<section class="section">
+    <h2>Outside the code</h2>
+    <dl class="facts">
+        <div><dt>Motorcycles</dt><dd>I ride a 2026 Kawasaki ZX-6R and I'm modding it for a cleaner, more aggressive look. Riding season in Nova Scotia is short, so I get out as much as I can in the summer.</dd></div>
+        <div><dt>Gym</dt><dd>I lift regularly and try to keep a consistent routine around school and work.</dd></div>
+        <div><dt>Gaming</dt><dd>I've played video games for as long as I can remember. It's what I do to unwind, and it's part of what got me interested in computers.</dd></div>
+        <div><dt>Making things</dt><dd>I'm learning robotics, including how servos work and how matrix math describes the way a robot moves. I'm also learning to build simple IoT devices, starting with an air monitor and a lean-angle and GPS tracker for my motorcycle.</dd></div>
+    </dl>
+</section>
+{% endblock %}

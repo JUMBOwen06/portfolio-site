@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Tutoring | Owen Fugger{% endblock %}
+{% block description %}Programming tutoring from Owen Fugger: Python, C, HTML and CSS, Git and GitHub.{% endblock %}
+{% block head %}
+{# Draft page: keep it out of search results until the details are filled in #}
+<meta name="robots" content="noindex">
+{% endblock %}
+{% block main_class %}narrow{% endblock %}
+
+{# DRAFT: fill in the [BRACKETS] and decide how the form is delivered before linking this anywhere public. #}
+
+{% block content %}
+<section class="hero">
+    <h1>Tutoring</h1>
+    <p class="lede">Stuck on a programming course? I can help you work through it.</p>
+    <div class="buttons buttons-single">
+        <a class="btn btn-tutor" href="#ask">Ask about tutoring</a>
+    </div>
+</section>
+
+<section class="section">
+    <h2>What I can help with</h2>
+    <ul class="bullets">
+        <li>Python: basics, functions, debugging</li>
+        <li>C: pointers, memory and linked lists</li>
+        <li>HTML and CSS: layout and accessibility</li>
+        <li>Git and GitHub: commits, branches, pull requests</li>
+    </ul>
+    <p class="after-list">Courses: [COURSE CODES]</p>
+</section>
+
+<section class="section">
+    <h2>How it works</h2>
+    <dl class="facts">
+        <div><dt>Rate</dt><dd>[YOUR RATE] per hour</dd></div>
+        <div><dt>Where</dt><dd>[ONLINE OR ON CAMPUS]</dd></div>
+        <div><dt>When</dt><dd>[DAYS YOU ARE FREE]</dd></div>
+        <div><dt>Assignments</dt><dd>I can explain the ideas and help you debug. I will not do graded work for you.</dd></div>
+    </dl>
+</section>
+
+<section class="section" id="ask">
+    <h2>Ask about tutoring</h2>
+    {# TODO: no action yet, the site has no server. Pick a form service or a mailto link. #}
+    <form class="form">
+        <label>Name<input type="text" name="name" autocomplete="name" required></label>
+        <label>Email<input type="email" name="email" autocomplete="email" required></label>
+        <label>Course<input type="text" name="course"></label>
+        <label>What are you stuck on?<textarea name="message" rows="5" required></textarea></label>
+        {# Disabled so a draft form can't send anyone's details into the page URL #}
+        <button class="btn btn-tutor" type="submit" disabled>Send message (not connected yet)</button>
+        <p class="note">I only use your email to reply to you.</p>
+    </form>
+</section>
+{% endblock %}
