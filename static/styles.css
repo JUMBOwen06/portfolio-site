@@ -599,6 +599,8 @@ figcaption {
 
 .form input::placeholder { color: var(--muted); }
 
+.disclaimer { margin-top: 1.5rem; }
+
 .form-status:empty { display: none; }
 .form-status { font-weight: 600; }
 .form-status.is-error { color: var(--accent); }
