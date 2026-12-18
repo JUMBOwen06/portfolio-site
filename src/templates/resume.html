@@ -2,7 +2,7 @@
 
 {% block title %}Resume | Owen Fugger{% endblock %}
 {% block description %}Resume of Owen Fugger, computer science student at Dalhousie University with three IT co-op placements.{% endblock %}
-{% block main_class %}narrow{% endblock %}
+{% block page_class %}page-narrow{% endblock %}
 
 {% macro entry(title, dates, sub, bullets=[], text="") %}
 <article>
@@ -37,7 +37,7 @@
 <section class="section">
     <h2>Experience</h2>
     <div class="entries">
-        {{ entry("Michelin", "May 2025 – present", "Summer student production operator", [
+        {{ entry("Michelin", "May 2025 – Jan 2027", "Summer student production operator", [
             "Operated and monitored production equipment, identifying operational abnormalities.",
             "Helped troubleshoot equipment issues and implement corrective actions.",
             "Performed quality inspections and handled production materials.",

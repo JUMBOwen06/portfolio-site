@@ -34,7 +34,7 @@
         "status": "finished",
         "featured": true,
         "tags": ["web"],
-        "stack": ["JavaScript", "HTML", "CSS"],
+        "stack": ["JavaScript", "HTML", "CSS", "Python"],
         "summary": "Checks whether two colours are readable together under WCAG.",
         "description": "Contrast Ratio Checker: a web tool that checks two hex colours against the WCAG contrast standards, by Owen Fugger.",
         "repo": "JUMBOwen06/contrast-ratio-checker",
