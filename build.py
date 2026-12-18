@@ -8,7 +8,7 @@ static/ alongside it, and writes sitemap.xml.
 """
 import json
 import shutil
-from datetime import date
+import subprocess
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -37,6 +37,21 @@ def page_url(path):
     return SITE_URL + ("" if path == "index.html" else path)
 
 
+def last_changed(*sources):
+    """Date (YYYY-MM-DD) of the last commit touching these files, or None if not committed.
+
+    Used for sitemap lastmod, so search engines only see a page as changed when its content changed.
+    """
+    try:
+        result = subprocess.run(
+            ["git", "log", "-1", "--format=%cs", "--", *map(str, sources)],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return result.stdout.strip() or None
+
+
 def main():
     projects = load_json("projects.json")
     env = Environment(
@@ -51,7 +66,9 @@ def main():
     shutil.rmtree(OUT, ignore_errors=True)
     shutil.copytree(STATIC, OUT, dirs_exist_ok=True)
 
-    sitemap = []
+    sitemap = []  # (url, lastmod)
+    templates = SRC / "templates"
+    data = SRC / "data" / "projects.json"
 
     def render(template, path, **context):
         root = "../" * path.count("/")  # relative links work from any folder, and when opened as files
@@ -65,7 +82,7 @@ def main():
     for template, path, indexed in PAGES:
         render(template, path)
         if indexed:
-            sitemap.append(page_url(path))
+            sitemap.append((page_url(path), last_changed(templates / template, data)))
 
     for i, project in enumerate(projects):
         if project["image"]:
@@ -73,11 +90,13 @@ def main():
         path = f"projects/{project['slug']}.html"
         next_project = projects[(i + 1) % len(projects)]
         render(path, path, project=project, next_project=next_project)
-        sitemap.append(page_url(path))
+        sitemap.append((page_url(path), last_changed(templates / path, data)))
 
-    sitemap.append(SITE_URL + "resume.pdf")
-    today = date.today().isoformat()
-    urls = "\n".join(f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n  </url>" for u in sitemap)
+    sitemap.append((SITE_URL + "resume.pdf", last_changed(STATIC / "resume.pdf")))
+    urls = "\n".join(
+        f"  <url>\n    <loc>{url}</loc>\n" + (f"    <lastmod>{mod}</lastmod>\n" if mod else "") + "  </url>"
+        for url, mod in sitemap
+    )
     (OUT / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

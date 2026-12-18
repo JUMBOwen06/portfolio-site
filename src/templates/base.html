@@ -24,12 +24,14 @@
             <nav aria-label="Main">
                 <ul class="nav-links">
                     {% for href, label in [("index.html", "Home"), ("about.html", "About"), ("projects.html", "Projects"), ("resume.html", "Resume")] %}
+                    {# Home links to the folder, not index.html, so it matches the canonical URL "/" #}
+                    {% set link = (root or "./") if href == "index.html" else root ~ href %}
                     {% if path == href %}
-                    <li><a href="{{ root }}{{ href }}" aria-current="page">{{ label }}</a></li>
+                    <li><a href="{{ link }}" aria-current="page">{{ label }}</a></li>
                     {% elif href == "projects.html" and path.startswith("projects/") %}
-                    <li><a href="{{ root }}{{ href }}" aria-current="true">{{ label }}</a></li>
+                    <li><a href="{{ link }}" aria-current="true">{{ label }}</a></li>
                     {% else %}
-                    <li><a href="{{ root }}{{ href }}">{{ label }}</a></li>
+                    <li><a href="{{ link }}">{{ label }}</a></li>
                     {% endif %}
                     {% endfor %}
                 </ul>
