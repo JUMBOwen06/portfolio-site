@@ -1,40 +1,65 @@
 {% extends "writeup.html" %}
+{% from "macros.html" import stats %}
 
 {% block meta %}
 <dt>Role</dt><dd>Solo</dd>
-<dt>When</dt><dd>August 2026 – present</dd>
+<dt>When</dt><dd>August – December 2026</dd>
 <dt>Stack</dt><dd>C • OpenGL • GLFW • Make</dd>
 {% endblock %}
 
 {% block sections %}
+<section class="section" id="demo">
+    <h2>Demo</h2>
+    <figure>
+        <video controls muted loop playsinline preload="none" poster="{{ root }}images/rubiks-cube-solver-poster.jpg" width="806" height="628" aria-label="The 3D viewer scrambling a Rubik's Cube, then solving it one layer turn at a time">
+            <source src="{{ root }}images/rubiks-cube-solver-demo.mp4" type="video/mp4">
+        </video>
+        <figcaption>The cube is turned around with the mouse, scrambled, then solved one turn at a time: the white layer first, then the middle, then yellow. It ends with every side a single colour. No sound.</figcaption>
+    </figure>
+    {{ stats(project.stats) }}
+</section>
+
 <section class="section prose">
     <h2>Overview</h2>
-    <p>A command-line tool and a 3D viewer for a 3x3 Rubik's Cube, with a solver on the way. It's early in development.</p>
+    <p>A 3x3 Rubik's Cube solver with a command-line tool and a 3D viewer. In the command line, type moves like <code>R U' F2</code> to turn the cube, or <code>solve</code> to get a solution. In the viewer, drag to look around, then press Scramble and Solve to watch it work. It solves from any position, without knowing how the cube was scrambled.</p>
+</section>
+
+<section class="section prose">
+    <h2>How it works</h2>
+    <h3>Solving</h3>
+    <p>It uses the layer-by-layer method, the one most people learn first. The solve is split into 16 small goals, such as placing one edge or one corner. For each goal, the solver tries a few known move sequences from every side of the cube. It tries one sequence, then two, then three, so it always finds the shortest combination first. This is called iterative deepening.</p>
+    <h3>Drawing the cube</h3>
+    <p>The viewer is written directly in OpenGL, with no game engine or maths library. Every sticker is the same square, moved into place by one matrix and put on screen by another. The second one handles the camera and perspective.</p>
+    <h3>Animating a turn</h3>
+    <p>The cube's data never holds a half-turned layer. The viewer rotates the layer on screen, and the data only changes once the turn has finished.</p>
+    <h3>Keeping it separate</h3>
+    <p>The cube and solver code doesn't use OpenGL at all, so it can be built and tested without opening a window.</p>
+</section>
+
+<section class="section prose">
+    <h2>Challenges</h2>
+    <h3>Broken moves that passed their tests</h3>
+    <p>The first tests did a move, undid it, and checked that the cube was solved again. They passed, but 5 of the 12 moves were wrong. <code>F'</code> swapped two stickers that happen to be the same colour on a solved cube, and <code>D</code> and <code>D'</code> each did the other's move, so they still cancelled out.</p>
+    <p>The fix was to number all 54 stickers and compare every move with a separate 3D model of the cube, where a move is a real rotation. That showed exactly which moves were wrong.</p>
+    <h3>Seeing inside the cube</h3>
+    <p>The cube is only a shell of squares, so turning a layer would leave a hole. Drawing a black square on each side of the cut closes it.</p>
 </section>
 
 <section class="section">
-    <h2>Done so far</h2>
+    <h2>What I learned</h2>
     <ul class="bullets">
-        <li>Cube state representation, with all 12 face moves (U, D, R, L, F, B and their inverses).</li>
-        <li>An OpenGL window skeleton using GLFW and glad that builds and runs.</li>
-        <li>A Makefile that builds both the CLI and the viewer.</li>
+        <li>A test can pass and still not prove the code is right. Undoing a move only shows that two moves cancel out.</li>
+        <li>How matrices place, rotate and project 3D points onto a flat screen.</li>
+        <li>How splitting a huge search into small goals makes it fast, at the cost of longer solutions.</li>
     </ul>
-</section>
-
-<section class="section prose">
-    <h2>Design</h2>
-    <p>The cube logic has no OpenGL dependency. The CLI and the solver only use <code>cube.c</code> and <code>moves.c</code>, while everything graphical (window, shaders, mesh, camera, animation) lives separately under <code>src/render/</code>. That means the solver can be built and tested without ever opening a window.</p>
 </section>
 
 <section class="section">
     <h2>Next</h2>
     <ul class="bullets">
-        <li>A move-notation parser and a scramble function.</li>
-        <li>A test harness that checks every move against its inverse.</li>
-        <li>A solver using the beginner's layer-by-layer method.</li>
-        <li>Rendering the cube in OpenGL, with animated moves.</li>
+        <li>Turning faces by hand in the viewer.</li>
+        <li>Faster methods, such as CFOP and Kociemba's two-phase algorithm, which usually needs just over 20 moves.</li>
+        <li>Choosing a method and comparing the results.</li>
     </ul>
 </section>
-
-{# Add a Challenges section once you hit one worth writing about, and a screenshot of the viewer once the cube renders. #}
 {% endblock %}

@@ -18,7 +18,7 @@
         "slug": "ball-physics-sim",
         "title": "Ball Physics Sim",
         "status": "finished",
-        "featured": true,
+        "featured": false,
         "tags": ["python"],
         "stack": ["Python", "pygame"],
         "summary": "Throw balls with the mouse and watch them collide with realistic momentum.",
@@ -87,16 +87,16 @@
     {
         "slug": "rubiks-cube-solver",
         "title": "Rubik's Cube Solver",
-        "status": "progress",
-        "featured": false,
+        "status": "finished",
+        "featured": true,
         "tags": ["c"],
         "stack": ["C", "OpenGL", "GLFW"],
-        "summary": "All 12 face moves work. The scramble, solver and 3D cube are next.",
-        "description": "Rubik's Cube Solver: a 3x3 cube solver in C with a 3D OpenGL viewer, by Owen Fugger.",
+        "summary": "Solves any scrambled 3x3 cube and shows every turn in 3D.",
+        "description": "Rubik's Cube Solver: a 3x3 cube solver in C that uses the layer-by-layer method, with an animated 3D OpenGL viewer, by Owen Fugger.",
         "repo": "JUMBOwen06/rubiks-cube-solver",
         "demo": null,
-        "stats": [],
-        "image": null
+        "stats": [["1,000", "Test scrambles solved"], ["124", "Moves on average"]],
+        "image": {"src": "images/rubiks-cube-card.jpg", "alt": "A scrambled Rubik's Cube in the 3D viewer", "position": "center"}
     },
     {
         "slug": "portfolio-site",
