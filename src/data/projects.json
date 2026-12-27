@@ -125,7 +125,7 @@
         "title": "YouTube Channel",
         "status": "progress",
         "featured": false,
-        "tags": [],
+        "tags": ["video"],
         "stack": ["Video"],
         "summary": "A channel about math, electronics and code, made to be easy to watch.",
         "description": "YouTube Channel: Owen Fugger's work in progress channel about math, electronics and code.",
