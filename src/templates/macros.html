@@ -16,7 +16,7 @@
 {# One project card. summary_key lets the Projects page use a longer summary. #}
 {# eager: load the image straight away, for cards that are on screen when the page opens #}
 {% macro card(p, root, summary_key="summary", eager=false) %}
-<article class="card" data-tags="{{ p.tags | join(' ') }}">
+<article class="card" data-tags="{{ p.tags | join(' ') }}{% if p.get('video') and 'video' not in p.tags %} video{% endif %}">
     {% if p.image %}
     <img class="card-img" src="{{ root }}{{ p.image.src }}" alt="{{ p.image.alt }}" style="object-position: {{ p.image.position }}" loading="{{ 'eager' if eager else 'lazy' }}" decoding="async" width="960" height="384">
     {% endif %}
@@ -26,11 +26,13 @@
         <p class="card-summary">{{ p[summary_key] if summary_key in p else p.summary }}</p>
         {{ stats(p.stats) }}
         <div class="card-foot">
+            {% if p.repo %}
             {# Filled in by main.js from the GitHub API; stays hidden if that fails #}
             <p class="commit" data-repo="{{ p.repo }}" hidden>
                 <svg role="img" aria-label="Latest commit" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M11.93 8.5a4.002 4.002 0 0 1-7.86 0H.75a.75.75 0 0 1 0-1.5h3.32a4.002 4.002 0 0 1 7.86 0h3.32a.75.75 0 0 1 0 1.5Zm-1.43-.75a2.5 2.5 0 1 0-5 0 2.5 2.5 0 0 0 5 0Z"/></svg>
                 <time></time><span aria-hidden="true">•</span><span class="commit-msg"></span>
             </p>
+            {% endif %}
             <div class="card-links">
                 <a class="arrow-link" href="{{ root }}projects/{{ p.slug }}.html" aria-label="View project: {{ p.title }}">View project{{ arrow() }}</a>
                 {% if p.demo %}

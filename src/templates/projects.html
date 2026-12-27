@@ -9,8 +9,8 @@
     <h1>Projects</h1>
     <p class="lede">Things I've built, on my own and with teams.</p>
     {# Shown by main.js; without JavaScript every project is listed #}
-    <div class="filters" role="group" aria-label="Filter projects by language" data-filters hidden>
-        {% for tag, name in [("all", "All"), ("python", "Python"), ("c", "C"), ("java", "Java"), ("web", "Web")] %}
+    <div class="filters" role="group" aria-label="Filter projects" data-filters hidden>
+        {% for tag, name in [("all", "All"), ("python", "Python"), ("c", "C"), ("java", "Java"), ("web", "Web"), ("video", "YouTube")] %}
         <button type="button" data-tag="{{ tag }}" aria-pressed="{{ 'true' if tag == 'all' else 'false' }}">{{ name }}</button>
         {% endfor %}
     </div>

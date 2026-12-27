@@ -1,0 +1,44 @@
+{% extends "writeup.html" %}
+
+{% block meta %}
+<dt>Status</dt><dd>Planning</dd>
+<dt>When</dt><dd>2026 – present</dd>
+<dt>Stack</dt><dd>ESP32 • Sensors • OLED display</dd>
+{% endblock %}
+
+{% block sections %}
+<section class="section prose">
+    <h2>Overview</h2>
+    <p>A desk device that measures the air in my room and shows the readings on a small screen. Later, I want it to send them to my phone.</p>
+</section>
+
+<section class="section">
+    <h2>What it will measure</h2>
+    <ul class="bullets">
+        <li>Temperature and humidity, with a BME280</li>
+        <li>CO2, with an SCD40 or SCD41 sensor</li>
+        <li>Fine particles (PM2.5), with a PMS5003</li>
+        <li>VOCs (gases), which needs a gas sensor such as the BME680</li>
+    </ul>
+</section>
+
+<section class="section prose">
+    <h2>How it will work</h2>
+    <p>An ESP32 reads each sensor and draws the latest values on an OLED screen. The ESP32 has Wi-Fi built in, which leaves room to add the phone view without changing boards.</p>
+</section>
+
+<section class="section prose">
+    <h2>Why I'm building it</h2>
+    <p>My background is in programming, and I want to see how the code I write can turn into something physical. This project is how I'm learning electronics, 3D modelling and prototyping.</p>
+</section>
+
+<section class="section">
+    <h2>Next steps</h2>
+    <ul class="bullets">
+        <li>Get one sensor reading on a breadboard</li>
+        <li>Add the other sensors and the screen</li>
+        <li>Model and 3D print an enclosure</li>
+        <li>Send readings to my phone</li>
+    </ul>
+</section>
+{% endblock %}

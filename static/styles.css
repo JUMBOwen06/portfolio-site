@@ -276,6 +276,16 @@ main { flex: 1; }
 .btn-github   { background: #000000; }
 .btn-linkedin { background: #0A66C2; }
 .btn-tutor    { background: #1F6B35; }
+.btn-youtube  { background: #C4161C; }
+
+/* Home has four buttons: two by two on phones, one row from 34rem up */
+.buttons-home {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 34rem) {
+    .buttons-home { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 
 /* 6. Project cards ---------------------------------------- */
 .cards {
