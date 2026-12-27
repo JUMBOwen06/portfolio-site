@@ -164,5 +164,20 @@
         "video": null,
         "stats": [],
         "image": null
+    },
+    {
+        "slug": "cube-solving-robot",
+        "title": "Rubik's Cube Solving Robot",
+        "status": "progress",
+        "featured": false,
+        "tags": ["c"],
+        "stack": ["C", "OpenGL", "Robotics"],
+        "summary": "A robot that scrambles and solves a real cube, mirroring the 3D view on screen.",
+        "description": "Rubik's Cube Solving Robot: a physical cube solver that Owen Fugger is planning, driven by his C solver.",
+        "repo": null,
+        "demo": null,
+        "video": null,
+        "stats": [],
+        "image": null
     }
 ]
